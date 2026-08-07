@@ -374,23 +374,73 @@ interface PdfAttachment {
   contentType: string;
 }
 
+const toPlan = (level: PurchaseLevel): 'FREE' | 'BASE' | 'COMPLETE' =>
+  level === 'premium' ? 'COMPLETE' : level === 'plan-accion' ? 'BASE' : 'FREE';
+
+const parseProbability = (range?: string): number => {
+  const nums = (range || '').match(/\d+/g);
+  if (!nums || nums.length === 0) return 75;
+  const values = nums.map(Number);
+  return Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+};
+
+const classify = (p: number): 'FAVORABLE' | 'FAVORABLE CON CONDICIONES' | 'DUDOSO' | 'DESFAVORABLE' =>
+  p >= 90 ? 'FAVORABLE' : p >= 80 ? 'FAVORABLE CON CONDICIONES' : p >= 65 ? 'DUDOSO' : 'DESFAVORABLE';
+
+const impactToRR = (impact: number | string | undefined): number => {
+  if (typeof impact === 'number') return Math.max(1.05, 1 + impact / 100);
+  const s = String(impact || '').toLowerCase();
+  if (s.includes('alto')) return 1.8;
+  if (s.includes('medio') || s.includes('moderado')) return 1.4;
+  return 1.15;
+};
+
 const generatePdfAttachment = async (data: ReportEmailRequest): Promise<PdfAttachment> => {
-  // Build the report data payload matching generate-pdf-report interface
+  const successProbability = parseProbability(data.successRange);
+  const factors = data.factors || [];
+  const recommendations = data.recommendations || [];
+
+  // Build payload matching generate-pdf-report-v3 (ReportDataV3) interface
   const reportPayload = {
-    id: data.reportId,
-    date: data.date,
-    patientName: data.patientName,
-    pronosticoLabel: data.pronosticoLabel || '',
-    pronosticoMessage: data.pronosticoMessage || '',
-    successRange: data.successRange,
-    factors: data.factors || [],
-    recommendations: data.recommendations || [],
-    synergies: data.synergies || [],
-    purchaseLevel: data.purchaseLevel,
-    irpResult: data.irpResult || (data.irpScore !== undefined ? {
-      score: data.irpScore,
-      level: data.irpLevel || 'Moderado',
-    } : undefined),
+    reportId: data.reportId,
+    patientName: data.patientName || 'Paciente',
+    patientEmail: data.email,
+    evaluationDate: data.date || new Date().toLocaleDateString('es-CL'),
+    plan: toPlan(data.purchaseLevel),
+
+    classification: classify(successProbability),
+    successProbability,
+    riskIndex: data.irpScore ?? data.irpResult?.score ?? 0,
+    globalRiskMultiplier: factors.reduce((acc, f) => acc * impactToRR(f.impact), 1),
+
+    riskFactors: factors.map((f) => ({
+      factorName: f.name || 'Factor',
+      yourSituation: `${f.name || 'Factor'}: ${f.value || 'Presente'}`,
+      relativeRisk: f.rr ?? impactToRR(f.impact),
+      realWorldComparison: f.action || 'Este factor influye en el resultado del tratamiento con implantes.',
+      biologicalMechanisms: [],
+      requiredActions: f.action ? [f.action] : [],
+      adherenceBenefit: {
+        riskReduction: '-',
+        successIncrease: '-',
+        complicationsReduction: '-',
+      },
+      supportResources: [],
+      evidenceLevel: 'B',
+      scientificReference: '-',
+    })),
+    mainAffectingFactors: factors.map((f) => f.name || 'Factor'),
+    preparationTimeline: recommendations.length
+      ? [{
+          week: 'Semanas 1-4',
+          weekLabel: 'Preparacion previa a cirugia',
+          actions: recommendations.map((r) => ({
+            category: 'IMPORTANTE' as const,
+            action: r.text || 'Recomendacion clinica',
+          })),
+        }]
+      : [],
+    postOpProtocol: [],
   };
 
   console.log("📄 Calling generate-pdf-report-v3 for binary PDF...");
