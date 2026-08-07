@@ -1650,7 +1650,23 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const data: ReportDataV3 = await req.json();
+    const raw = await req.json();
+    // Defensive normalization: never crash pdf-lib on missing fields
+    const data: ReportDataV3 = {
+      ...raw,
+      reportId: String(raw?.reportId ?? `IRP-${Date.now()}`),
+      patientName: String(raw?.patientName ?? 'Paciente'),
+      patientEmail: String(raw?.patientEmail ?? ''),
+      evaluationDate: String(raw?.evaluationDate ?? new Date().toLocaleDateString('es-CL')),
+      classification: raw?.classification ?? 'DUDOSO',
+      successProbability: Number.isFinite(Number(raw?.successProbability)) ? Number(raw.successProbability) : 0,
+      riskIndex: Number.isFinite(Number(raw?.riskIndex)) ? Number(raw.riskIndex) : 0,
+      globalRiskMultiplier: Number.isFinite(Number(raw?.globalRiskMultiplier)) ? Number(raw.globalRiskMultiplier) : 1,
+      riskFactors: Array.isArray(raw?.riskFactors) ? raw.riskFactors : [],
+      mainAffectingFactors: Array.isArray(raw?.mainAffectingFactors) ? raw.mainAffectingFactors : [],
+      preparationTimeline: Array.isArray(raw?.preparationTimeline) ? raw.preparationTimeline : [],
+      postOpProtocol: Array.isArray(raw?.postOpProtocol) ? raw.postOpProtocol : [],
+    };
     const plan = data.plan || 'FREE';
     console.log('Generating v3 PDF report:', data.reportId, 'Plan:', plan);
 
