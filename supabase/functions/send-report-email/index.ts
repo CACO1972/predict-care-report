@@ -4,28 +4,7 @@ const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "https://vawfalhuffbdpxyassyi.supabase.co";
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
 
-// CORS configuration
-const getAllowedOrigin = (requestOrigin: string | null): string => {
-  const allowedPatterns = [
-    'https://implantx.cl',
-    'https://www.implantx.cl',
-    'https://implantx.lovable.app',
-    'https://predict-care-report.lovable.app',
-    /^https:\/\/.*\.lovableproject\.com$/,
-    /^https:\/\/.*\.lovable\.app$/,
-  ];
-  if (!requestOrigin) return '*';
-  for (const pattern of allowedPatterns) {
-    if (typeof pattern === 'string' && requestOrigin === pattern) return requestOrigin;
-    if (pattern instanceof RegExp && pattern.test(requestOrigin)) return requestOrigin;
-  }
-  return 'https://implantx.cl';
-};
-
-const getCorsHeaders = (requestOrigin: string | null) => ({
-  "Access-Control-Allow-Origin": getAllowedOrigin(requestOrigin),
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-});
+import { getCorsHeaders } from '../_shared/cors.ts';
 
 type PurchaseLevel = 'free' | 'plan-accion' | 'premium';
 
@@ -571,7 +550,7 @@ const handler = async (req: Request): Promise<Response> => {
   } catch (error: any) {
     console.error("Error in send-report-email:", error);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: 'Error interno del servidor' }),
       {
         status: 500,
         headers: { "Content-Type": "application/json", ...corsHeaders },

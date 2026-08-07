@@ -2,24 +2,7 @@ import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
-// Dynamic CORS whitelist (consistent with other edge functions)
-const allowedPatterns = [
-  /^https:\/\/(www\.)?implantx\.cl$/,
-  /^https:\/\/app\.implantx\.cl$/,
-  /^https:\/\/implantx\.lovable\.app$/,
-  /^https:\/\/predict-care-report\.lovable\.app$/,
-  /^https:\/\/.*\.lovableproject\.com$/,
-  /^https:\/\/.*\.lovable\.app$/,
-];
-
-function getCorsHeaders(req: Request) {
-  const origin = req.headers.get('origin') || '';
-  const isAllowed = allowedPatterns.some(p => p.test(origin));
-  return {
-    'Access-Control-Allow-Origin': isAllowed ? origin : 'https://implantx.lovable.app',
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-  };
-}
+import { getCorsHeaders } from '../_shared/cors.ts';
 
 // Input validation schema
 const ImageAnalysisSchema = z.object({

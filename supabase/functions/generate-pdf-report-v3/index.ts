@@ -6,29 +6,7 @@ import { PDFDocument, rgb, StandardFonts, PDFPage, PDFFont } from "npm:pdf-lib@1
 //  Structure: FREE(3 pages) | BASE(7 pages) | COMPLETE(12 pages)
 // ============================================================
 
-const getAllowedOrigin = (requestOrigin: string | null): string => {
-  const allowedPatterns = [
-    'https://implantx.cl',
-    'https://www.implantx.cl',
-    'https://app.implantx.cl',
-    'https://implantx.lovable.app',
-    'https://predict-care-report.lovable.app',
-    /^https:\/\/.*\.lovableproject\.com$/,
-    /^https:\/\/.*\.lovable\.app$/,
-    /^https:\/\/.*\.vercel\.app$/,
-  ];
-  if (!requestOrigin) return '*';
-  for (const pattern of allowedPatterns) {
-    if (typeof pattern === 'string' && requestOrigin === pattern) return requestOrigin;
-    if (pattern instanceof RegExp && pattern.test(requestOrigin)) return requestOrigin;
-  }
-  return 'https://implantx.cl';
-};
-
-const corsHeaders = (origin: string | null) => ({
-  "Access-Control-Allow-Origin": getAllowedOrigin(origin),
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-});
+import { getCorsHeaders as corsHeaders } from '../_shared/cors.ts';
 
 // ============================================================
 //  V3 TYPES
@@ -1715,7 +1693,7 @@ const handler = async (req: Request): Promise<Response> => {
   } catch (error: any) {
     console.error("Error generating v3 PDF report:", error);
     return new Response(
-      JSON.stringify({ success: false, error: error.message, stack: error.stack }),
+      JSON.stringify({ success: false, error: 'Error interno del servidor' }),
       { status: 500, headers: { "Content-Type": "application/json", ...headers } }
     );
   }

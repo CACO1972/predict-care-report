@@ -1,36 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-// CORS configuration - allow production and preview domains
-const getAllowedOrigin = (requestOrigin: string | null): string => {
-  const allowedPatterns = [
-    'https://implantx.cl',
-    'https://www.implantx.cl',
-    'https://app.implantx.cl',
-    'https://implantx.lovable.app',
-    'https://predict-care-report.lovable.app',
-    /^https:\/\/.*\.lovableproject\.com$/,
-    /^https:\/\/.*\.lovable\.app$/,
-  ];
-  
-  if (!requestOrigin) return 'https://predict-care-report.lovable.app';
-  
-  for (const pattern of allowedPatterns) {
-    if (typeof pattern === 'string' && requestOrigin === pattern) {
-      return requestOrigin;
-    }
-    if (pattern instanceof RegExp && pattern.test(requestOrigin)) {
-      return requestOrigin;
-    }
-  }
-  
-  // Fallback to production domain
-  return 'https://predict-care-report.lovable.app';
-};
-
-const getCorsHeaders = (requestOrigin: string | null) => ({
-  'Access-Control-Allow-Origin': getAllowedOrigin(requestOrigin),
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-});
+import { getCorsHeaders } from '../_shared/cors.ts';
 
 // Rate limiting configuration
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
@@ -214,9 +184,8 @@ Deno.serve(async (req) => {
 
   } catch (error) {
     console.error('Save assessment error:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return new Response(
-      JSON.stringify({ success: false, error: errorMessage }),
+      JSON.stringify({ success: false, error: 'Error interno del servidor' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
