@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Download, Loader2, Play, CheckCircle, XCircle, Volume2, AlertTriangle, FileAudio } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
+import BackButton from "@/components/BackButton";
 
 interface AudioScript {
   id: string;
