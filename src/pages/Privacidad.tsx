@@ -1,4 +1,5 @@
 import LandingNavbar from "@/components/LandingNavbar";
+import BackButton from "@/components/BackButton";
 import { Shield, Lock, Eye, Trash2, Mail } from "lucide-react";
 
 const Privacidad = () => {
@@ -7,6 +8,7 @@ const Privacidad = () => {
       <LandingNavbar />
       
       <main className="container mx-auto px-4 sm:px-6 pt-24 pb-16 max-w-3xl">
+        <BackButton fallback="/" className="mb-6" />
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
