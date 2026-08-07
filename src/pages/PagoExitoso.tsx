@@ -4,6 +4,7 @@ import { CheckCircle2, Loader2, AlertCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
+import BackButton from "@/components/BackButton";
 
 const PagoExitoso = () => {
   const [searchParams] = useSearchParams();
@@ -79,7 +80,10 @@ const PagoExitoso = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 gap-4">
+      <div className="max-w-md w-full">
+        <BackButton fallback="/" />
+      </div>
       <Card className="max-w-md w-full p-8 space-y-6 text-center">
         {status === 'loading' && (
           <>
