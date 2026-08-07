@@ -54,29 +54,29 @@ const LeadCaptureModal = ({ isOpen, onSubmit, patientName }: LeadCaptureModalPro
     setIsSubmitting(true);
     
     try {
-      // Save lead to database
-      const { error } = await supabase.from('leads').insert({
-        email: email.trim(),
-        phone: phone.trim(),
-        patient_name: patientName || null,
-        source: 'questionnaire'
+      // Lead is validated and stored server-side (edge function with service role)
+      const { data, error } = await supabase.functions.invoke('submit-lead', {
+        body: {
+          email: email.trim(),
+          phone: phone.trim(),
+          patient_name: patientName || null,
+        },
       });
-      
-      if (error) {
-        console.error('Error saving lead:', error);
+
+      if (error || !data?.success) {
         toast.error('Error al guardar tus datos. Por favor intenta de nuevo.');
         setIsSubmitting(false);
         return;
       }
-      
+
       onSubmit({ email, phone });
-    } catch (err) {
-      console.error('Error saving lead:', err);
+    } catch {
       toast.error('Error de conexión. Por favor intenta de nuevo.');
     } finally {
       setIsSubmitting(false);
     }
   };
+
 
   return (
     <Dialog open={isOpen} onOpenChange={() => {}}>
