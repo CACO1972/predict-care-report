@@ -1,32 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { PDFDocument, rgb, StandardFonts, PDFPage, PDFFont } from "npm:pdf-lib@1.17.1";
 
-// ============================================================
-//  CORS
-// ============================================================
-const getAllowedOrigin = (requestOrigin: string | null): string => {
-  const allowedPatterns = [
-    'https://implantx.cl',
-    'https://www.implantx.cl',
-    'https://app.implantx.cl',
-    'https://implantx.lovable.app',
-    'https://predict-care-report.lovable.app',
-    /^https:\/\/.*\.lovableproject\.com$/,
-    /^https:\/\/.*\.lovable\.app$/,
-    /^https:\/\/.*\.vercel\.app$/,
-  ];
-  if (!requestOrigin) return '*';
-  for (const pattern of allowedPatterns) {
-    if (typeof pattern === 'string' && requestOrigin === pattern) return requestOrigin;
-    if (pattern instanceof RegExp && pattern.test(requestOrigin)) return requestOrigin;
-  }
-  return 'https://implantx.cl';
-};
-
-const getCorsHeaders = (requestOrigin: string | null) => ({
-  "Access-Control-Allow-Origin": getAllowedOrigin(requestOrigin),
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-});
+import { getCorsHeaders } from '../_shared/cors.ts';
 
 // ============================================================
 //  TYPES
