@@ -1693,7 +1693,7 @@ const handler = async (req: Request): Promise<Response> => {
   } catch (error: any) {
     console.error("Error generating v3 PDF report:", error);
     return new Response(
-      JSON.stringify({ success: false, error: error.message, stack: error.stack }),
+      JSON.stringify({ success: false, error: 'Error interno del servidor' }),
       { status: 500, headers: { "Content-Type": "application/json", ...headers } }
     );
   }

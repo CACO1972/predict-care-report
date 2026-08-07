@@ -1160,7 +1160,7 @@ const handler = async (req: Request): Promise<Response> => {
   } catch (error: any) {
     console.error("Error generating PDF report:", error);
     return new Response(
-      JSON.stringify({ error: error.message, stack: error.stack }),
+      JSON.stringify({ error: 'Error interno del servidor' }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
