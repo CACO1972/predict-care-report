@@ -4,6 +4,7 @@ import { CheckCircle2, Loader2, AlertCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
+import BackButton from "@/components/BackButton";
 
 const PagoExitoso = () => {
   const [searchParams] = useSearchParams();
