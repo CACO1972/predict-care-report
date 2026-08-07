@@ -6,6 +6,8 @@ import { getCorsHeaders } from '../_shared/cors.ts';
 const FLOW_API_URL = 'https://www.flow.cl/api';
 
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req);
+
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
@@ -79,7 +81,7 @@ Deno.serve(async (req) => {
 
     if (!flowResponse.ok) {
       console.error('Flow API error:', flowData);
-      return new Response(JSON.stringify({ success: false, error: 'Error creating payment', details: flowData }), {
+      return new Response(JSON.stringify({ success: false, error: 'Error creando el pago' }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });

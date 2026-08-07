@@ -107,8 +107,7 @@ Create a high-quality dental "after" visualization that shows the potential beau
       console.error('No image generated in response');
       return new Response(
         JSON.stringify({ 
-          error: 'No se pudo generar la simulación',
-          details: 'La IA no devolvió una imagen'
+          error: 'No se pudo generar la simulación'
         }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );

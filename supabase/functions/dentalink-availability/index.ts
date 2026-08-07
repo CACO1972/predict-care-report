@@ -40,14 +40,9 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Origin validation
-  const origin = req.headers.get('origin');
-  if (!isOriginAllowed(origin)) {
-    return new Response(JSON.stringify({ error: 'Forbidden' }), {
-      status: 403,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
-  }
+  // Origin validation: reject browser calls from non-allowlisted origins
+  const blockedOrigin = rejectDisallowedOrigin(req);
+  if (blockedOrigin) return blockedOrigin;
 
   // Rate limiting
   cleanupRateLimit();

@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
 
     if (!flowResponse.ok) {
       console.error('Flow API error:', flowData);
-      return new Response(JSON.stringify({ error: 'Flow API error', details: flowData }), {
+      return new Response(JSON.stringify({ error: 'Error verificando el pago' }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });

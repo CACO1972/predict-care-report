@@ -7,6 +7,8 @@ import { getCorsHeaders } from '../_shared/cors.ts';
  * Uses service_role to bypass RLS on the payments table.
  */
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req);
+
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
