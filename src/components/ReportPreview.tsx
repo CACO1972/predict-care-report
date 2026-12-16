@@ -15,8 +15,9 @@ import SuccessGauge from "./SuccessGauge";
 import RiskFactorBars from "./RiskFactorBars";
 import NextStepsCards from "./NextStepsCards";
 import PremiumReportSection from "./PremiumReportSection";
-import ImprovementPotential from "./ImprovementPotential";
 import WhatIfSimulator from "./WhatIfSimulator";
+import type { ScenarioContext } from "@/utils/whatIfScenario";
+import SmileSimulationPanel from "./SmileSimulationPanel";
 import { supabase } from "@/integrations/supabase/client";
 import { getSuccessRange } from "@/utils/successRange";
 import { PurchaseLevel } from "@/types/questionnaire";
@@ -145,6 +146,7 @@ interface ReportPreviewProps {
     imageAnalysis?: string | null;
     synergies?: string[];
     nTeeth?: number;
+    scenarioContext?: ScenarioContext;
     irpResult?: {
       score: number;
       level: string;
@@ -611,21 +613,11 @@ const ReportPreview = ({ evaluation, purchaseLevel = 'free' }: ReportPreviewProp
           </div>
         )}
 
-        {/* Aclaración sobre situación actual y potencial de mejora - Solo Plan de Acción y Premium */}
-        {(purchaseLevel === 'plan-accion' || purchaseLevel === 'premium') && (
-          <ImprovementPotential 
-            currentProbability={evaluation.successProbability}
-            factors={evaluation.factors}
-            synergies={evaluation.synergies}
-          />
-        )}
-
-        {/* Simulador interactivo ¿Qué pasa si? - Solo Plan de Acción y Premium */}
+        {/* Escenarios: un único motor y respuestas originales verificables */}
         {(purchaseLevel === 'plan-accion' || purchaseLevel === 'premium') && (
           <WhatIfSimulator
             currentProbability={evaluation.successProbability}
-            factors={evaluation.factors}
-            synergies={evaluation.synergies}
+            context={evaluation.scenarioContext}
           />
         )}
 
@@ -938,6 +930,15 @@ const ReportPreview = ({ evaluation, purchaseLevel = 'free' }: ReportPreviewProp
                 </span>
               </div>
             </div>
+          </div>
+        )}
+
+        {/* Simulación experimental en una foto dedicada; nunca reutiliza una radiografía */}
+        {purchaseLevel === 'premium' && (
+          <div className="space-y-3">
+            {import.meta.env.VITE_SMILE_LOCAL_PREVIEW_ENABLED === 'true' ? <SmileSimulationPanel /> :
+              <div className="rounded-xl border border-primary/20 p-4 text-sm text-muted-foreground">Visualización estética en validación clínica. Todavía no está habilitada.</div>}
+            <a href="https://gamma.app/embed/krnbk9hgyfr0ypj" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-primary/30 p-3 text-sm font-medium text-primary">Abrir guía de implantes para pacientes</a>
           </div>
         )}
 

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Estética Facial 2.0 | ImplantX</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1828;--card:#132338;--line:#2b3c50;--gold:#bfa181;--a:#11acc0;--text:#f7f9fc;--muted:#a8b8c9;font:16px/1.5 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 0,#15334a 0,transparent 44%),var(--bg);color:var(--text)}main{max-width:1200px;margin:auto;padding:26px 24px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:40px}.brand{font-size:19px;letter-spacing:.04em;font-weight:700;color:var(--gold)}.brand span{color:var(--a)}.private{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:20px}h1{font-size:clamp(29px,4vw,46px);line-height:1.1;letter-spacing:-.04em;margin:0 0 10px;font-weight:600}h2{font-size:18px;font-weight:600;margin:0 0 10px}h3{font-size:14px;color:var(--gold);margin:0 0 10px}p{margin:0 0 12px;color:var(--muted)}.intro{max-width:740px;margin-bottom:22px}.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}button,.filelabel{font:inherit;font-size:14px;font-weight:600;background:#192c40;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 14px;cursor:pointer;transition:background .15s}button:hover,.filelabel:hover{background:#284259}button:focus-visible,input:focus-visible,.filelabel:focus-within,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button[aria-pressed=true],button.primary,.filelabel{background:var(--a);color:#071a26;border-color:var(--a)}button:disabled{opacity:.42;cursor:not-allowed}button.small{padding:7px 10px;font-size:13px}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:start}.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;min-width:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.filelabel input{position:absolute;opacity:0;width:1px;height:1px}.stage{background:#081321;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:240px;display:grid;place-items:center;position:relative}.stage canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation;max-width:100%}.stage.zoomed{display:block;overflow:auto;max-height:620px;overscroll-behavior:contain}.stage.zoomed canvas{max-width:none;touch-action:pan-x pan-y}.stage canvas[hidden], [hidden]{display:none!important}.empty{padding:40px;text-align:center;color:var(--muted);font-size:14px}.status{font-size:13px;min-height:42px;margin-top:10px}.error{color:#ffb0a5}.step{margin:14px 0;border:1px solid var(--line);padding:12px;border-radius:10px}.step.active{border-color:var(--a)}.step p{font-size:13px;margin:6px 0 10px}.row{display:flex;gap:8px;flex-wrap:wrap}.control{display:grid;grid-template-columns:1fr auto;gap:3px;align-items:center;margin:12px 0;color:var(--muted);font-size:13px}.control input{grid-column:1/-1;width:100%;accent-color:var(--a)}.control output{color:var(--text);font-variant-numeric:tabular-nums}.note{font-size:12px;color:var(--muted);line-height:1.6}.metric{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:13px}.metric strong{color:var(--gold);text-align:right}.foot{margin-top:20px;font-size:12px;color:var(--muted)}#landmarks{display:grid;grid-template-columns:1fr 1fr;gap:6px}#landmarks button{text-align:left;font-size:12px;padding:8px 9px}#landmarks button.marked:after{content:' ✓';color:var(--gold)}#landmarks button[aria-pressed=true]:after{color:#071a26}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px}.legend .a{background:#40d5e6}.legend .b{background:#e7c297}.legend .c{background:#80e5aa}.legend .d{background:#f6c44c}#landmarks button.proposed:after{content:" ?";color:#f6c44c}#landmarks button.proposed[aria-pressed=true]:after{color:#102235}.ai-box{background:#102235;border:1px solid var(--line);padding:12px;border-radius:12px;margin:10px 0 15px}.ai-box p{font-size:12px;line-height:1.55}.ai-box #aiState{margin:9px 0 0}.pending{color:#f6c44c}#verify.ok{color:#80e5aa}#verify{font-size:13px;margin-top:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}a{color:var(--gold)}@media(max-width:760px){main{padding:18px 12px 32px}header{margin-bottom:24px}.grid{grid-template-columns:1fr}.card{padding:12px}.stage{min-height:180px}.private{font-size:10px}.tabs button{flex:1}.intro{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Implant<span>X</span> / Estética 2.0</div><div class="private">Laboratorio · procesamiento local</div></header>
+<h1>Diseño dentofacial conservador</h1>
+<p class="intro">Herramientas de revisión odontológica sobre fotografías. Posiciona referencias anatómicas o ensaya una rehabilitación unitaria conservando la imagen original.</p>
+<div class="tabs" role="group" aria-label="Herramienta"><button id="faceTab" aria-pressed="true">Análisis facial</button><button id="toothTab" aria-pressed="false">Rehabilitación unitaria</button><button id="anatTab" aria-pressed="false">Simulación postratamiento</button></div>
+<div class="grid">
+<section class="card" aria-label="Fotografía de trabajo">
+<div class="toolbar"><label class="filelabel">Abrir fotografía<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="demo">Ejemplo esquemático</button><button id="clear" disabled>Borrar imagen</button></div>
+<div class="toolbar"><label for="photoZoom" class="note">Zoom de edición</label><select id="photoZoom" disabled style="background:#192c40;color:#f7f9fc;border:1px solid #2b3c50;border-radius:8px;padding:7px"><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option><option value="300">300%</option></select></div><div class="stage" id="stage"><div class="empty" id="empty">Selecciona una foto frontal en color o prueba el ejemplo esquemático. No uses radiografías.</div><canvas id="view" hidden role="img" aria-label="Fotografía y puntos o máscaras que se indican"></canvas></div>
+<div id="status" class="status" aria-live="polite">La foto permanece en tu navegador. El motor local solo carga sus recursos estáticos.</div>
+<div class="actions"><button id="original" disabled aria-pressed="false">Ver original</button><button id="download" class="primary" disabled>Exportar PNG</button></div><div id="comparePanel" hidden class="control"><label for="comparison">Comparación antes / después</label><output id="comparisonOut">100% resultado</output><input id="comparison" type="range" min="0" max="100" value="100"></div>
+<p class="note" style="margin-top:12px">El PNG es una copia derivada, no reemplaza la foto original. No es una predicción del resultado ni un diagnóstico clínico.</p>
+<div id="postPanel" class="ai-box" hidden><h3>Validación con fotografía postratamiento real</h3><p>Opcional. Abre una fotografía autorizada del resultado clínico para compararla visualmente con la simulación de arriba. Las fotos pueden diferir en pose o iluminación; no se registran automáticamente ni se calculan errores sin calibración.</p><div class="toolbar"><label class="filelabel">Abrir post real<input id="postFile" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="clearPost" class="small" disabled>Retirar post real</button></div>
+<img id="postActual" alt="Fotografía del resultado clínico real cargada localmente" hidden style="display:block;max-width:100%;max-height:420px;border-radius:9px;margin:10px auto;object-fit:contain"><p id="postStatus" class="note" aria-live="polite">La fotografía real se mantiene en esta sesión local. No se utiliza para entrenamiento automático.</p></div>
+</section>
+<section class="card" id="facePanel">
+<h2>Referencias faciales y dentales</h2>
+<p class="note">Usa una foto frontal, nítida, con sonrisa natural. Puedes marcar los puntos manualmente o iniciar propuestas locales de IA.</p>
+<div class="ai-box"><h3>Detección asistida por IA</h3>
+<p>MediaPipe propone centros de iris, referencias aproximadas de glabela, subnasal y mentón, y comisuras. Revisa cada punto antes de aceptarlo. El trichion y la línea media dental son exclusivamente manuales.</p>
+<button id="autoDetect" class="primary" disabled>Detectar referencias</button>
+<div class="actions"><button id="acceptProposal" class="small" disabled>Aceptar punto elegido</button><button id="rejectProposal" class="small" disabled>Omitir punto</button><button id="clearProposals" class="small" disabled>Descartar propuestas</button></div>
+<p id="aiState" aria-live="polite">Disponible para fotografías reales; no para el ejemplo esquemático.</p></div>
+<div class="legend"><span><i class="a"></i> Bipupilar</span><span><i class="b"></i> Eje facial y tercios</span><span><i class="c"></i> Línea media dental y comisuras</span><span><i class="d"></i> Propuesta sin verificar</span></div>
+<div id="landmarks"></div>
+<div class="actions"><button id="removePoint" class="small" disabled>Quitar punto elegido</button><button id="resetFace" class="small" disabled>Reiniciar puntos</button></div>
+<div id="metrics"></div>
+<p class="note" style="margin-top:12px">Inclinaciones 2D respecto de la fotografía o la línea bipupilar; no corrigen perspectiva ni equivalen a mediciones clínicas en milímetros. Los tercios son proporciones fotográficas y dependen de referencias visibles.</p>
+</section>
+<section class="card" id="toothPanel" hidden>
+<h2 id="toothTitle">Un diente ausente</h2>
+<p class="note" id="toothIntro">Ensayo manual mediante copia especular de un diente homólogo visible. No genera prótesis con IA ni estima anatomía invisible.</p>
+<div id="casePanel" class="ai-box" hidden><h3>Plan de rehabilitación</h3>
+<label for="fdiTarget" class="note">Pieza ausente (FDI)</label>
+<select id="fdiTarget" style="display:block;width:100%;margin:6px 0;background:#192c40;color:#fff;border:1px solid #2b3c50;border-radius:8px;padding:9px"><option value="">Selecciona pieza</option>
+<optgroup label="Superior derecho"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option></optgroup>
+<optgroup label="Superior izquierdo"><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option></optgroup>
+<optgroup label="Inferior izquierdo"><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option></optgroup>
+<optgroup label="Inferior derecho"><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option><option>48</option></optgroup></select>
+<p id="homologText" aria-live="polite">Selecciona la pieza ausente.</p>
+<label class="note" style="display:flex;align-items:start;gap:8px"><input type="checkbox" id="confirmHomolog">Confirmo que el donante visible corresponde al homólogo de la pieza ausente.</label>
+<p id="caseUnits" style="margin-top:10px" aria-live="polite">Sin unidades aprobadas.</p><div id="caseReport"></div>
+<button id="undoUnit" class="small" disabled>Retirar última unidad aprobada</button>
+<p class="note" style="margin-top:10px">Solo para piezas ausentes con homólogo visible. No inventa dientes, modifica encías ni cambia piel, labios o dientes remanentes. Para varios dientes, repite la selección y aprobación por unidad.</p></div>
+<div id="donorStep" class="step active"><h3>1. Diente de referencia</h3><p>Elige el contorno asistido o dibuja el contorno manualmente. Evita encía y dientes vecinos.</p><div class="row"><button id="segmentStart" class="primary small">Segmentar diente</button><button id="donorEdit" class="small">Marcar manualmente</button><button id="donorDone" class="small" disabled>Cerrar contorno</button></div>
+<div id="segControls" hidden><h3 id="segStageText" style="margin-top:13px"></h3><p>Usa el zoom si es necesario. Encuadra solo el homólogo dejando un pequeño margen y marca una zona homogénea en su superficie.</p>
+<div id="segReview" hidden><div class="control"><label for="segTol">Tolerancia cromática</label><output id="segTolOut">26</output><input id="segTol" type="range" min="8" max="50" value="26"></div>
+<div class="row"><button id="segRecalc" class="small">Recalcular contorno</button><button id="segReseed" class="small">Cambiar muestra</button></div>
+<div class="control"><label for="brushSize">Radio de corrección (% del recuadro)</label><output id="brushSizeOut">5%</output><input id="brushSize" type="range" min="1" max="15" value="5"></div>
+<div class="row"><button id="brushAdd" class="small" aria-pressed="false">Añadir máscara</button><button id="brushErase" class="small" aria-pressed="false">Borrar máscara</button></div>
+<p id="segQuality" aria-live="polite" style="margin-top:10px"></p>
+<button id="segAccept" class="primary" disabled>Confirmar máscara del diente</button></div>
+<p class="note" style="margin-top:10px">Segmentación local por similitud de color y límites de contraste. No es un detector dental neuronal; comprueba el contorno antes de confirmarlo. Un recuadro cortado o una máscara con fragmentos se bloquean.</p></div></div>
+<div id="targetStep" class="step"><h3>2. Zona a rehabilitar</h3><p>Delimita únicamente el espacio edéntulo autorizado. No incluyas estructuras que deban preservarse.</p><div class="row"><button id="targetEdit" class="small" disabled>Marcar zona</button><button id="targetDone" class="small" disabled>Cerrar zona</button></div></div>
+<div class="row"><button id="undo" class="small" disabled>Deshacer punto</button><button id="resetTooth" class="small" disabled>Reiniciar máscaras</button></div>
+<div id="adjust" hidden>
+<div id="legacyAdjust"><h3 style="margin-top:18px">3. Ajuste conservador</h3>
+<p class="note">Altura inicial idéntica al homólogo en píxeles. Ajusta la posición y el eje según los bordes incisales; el color se toma del diente real, sin blanqueamiento.</p>
+<div class="control"><label for="shiftX">Desplazamiento horizontal</label><output id="shiftXOut">0</output><input id="shiftX" type="range" min="-100" max="100" value="0"></div>
+<div class="control"><label for="shiftY">Desplazamiento vertical</label><output id="shiftYOut">0</output><input id="shiftY" type="range" min="-100" max="100" value="0"></div>
+<div class="control"><label for="rotation">Rotación</label><output id="rotationOut">0°</output><input id="rotation" type="range" min="-20" max="20" value="0"></div>
+<div class="control"><label for="scale">Escala uniforme</label><output id="scaleOut">100%</output><input id="scale" type="range" min="85" max="115" value="100"></div>
+<div class="row"><button id="apply" class="primary">Componer ensayo</button><button id="outlines" aria-pressed="true">Ocultar máscaras</button></div>
+<p id="verify" aria-live="polite">Pulsa Componer para probar la rehabilitación.</p>
+</div>
+<div id="anatAdjust" hidden>
+<h3 style="margin-top:18px">3. Alineación anatómica</h3>
+<p class="note">Selecciona cada referencia y márcala dentro de la máscara correspondiente. Se conserva la altura fotográfica del homólogo sin escalado ni deformación. Para dientes posteriores, utiliza referencias cuspídeas visibles.</p>
+<div id="anchorButtons" class="row"></div>
+<div id="planeControls" class="step" hidden><h3>Nivel de incisivos centrales superiores</h3><p>Marca dos puntos que definan la dirección del plano incisal real visible. El borde proyectado se alinea con el homólogo conservando su altura en píxeles; no se usa el borde de la fotografía.</p><div class="row"><button id="anchorPlaneOne" class="small">Referencia incisal 1</button><button id="anchorPlaneTwo" class="small">Referencia incisal 2</button></div></div>
+<h3 style="margin-top:18px">4. Color natural</h3><p class="note">Por defecto se reutilizan textura, translucidez aparente y color del diente homólogo sin blanqueamiento. La edad, labios y piel se consideran en la revisión visual, sin alterar su color. La foto no calibra tonos VITA.</p>
+<label class="note" style="display:flex;align-items:start;gap:8px"><input type="checkbox" id="harmonize">Armonización cromática leve con una muestra de esmalte remanente (opcional).</label>
+<p class="note">Si activas esta opción, marca el punto de esmalte de referencia. El ajuste digital está limitado y no equivale a cambios de uno o dos tonos de una escala clínica.</p>
+<div class="actions"><button id="composeAnat" class="primary" disabled>Generar simulación</button><button id="anatOutlines" aria-pressed="true">Ocultar referencias</button></div>
+<p id="anatStatus" class="note" aria-live="polite">Marca los puntos y revisa la composición antes de aprobarla.</p>
+<label class="note" style="display:flex;align-items:start;gap:8px"><input type="checkbox" id="reviewColor" disabled>Revisé la anatomía, mismo nivel y altura cuando corresponde, preservación de tejidos, y color natural en relación con dientes remanentes, edad, piel y labios. La imagen es un ensayo, no un resultado garantizado.</label>
+<div class="actions"><button id="approveUnit" class="primary" disabled>Aprobar unidad y continuar</button></div>
+</div>
+</div>
+<p class="note" style="margin-top:12px">Resultado estrictamente experimental: comprueba que no se alteren tejidos fuera de la región seleccionada y que los incisivos tengan una altura coherente. La máscara debe revisarse manualmente.</p>
+</section>
+</div>
+<div class="foot">Desarrollo experimental · Dr. Carlos Montoya · Estética Facial 2.0 · ImplantX. No almacena ni envía fotografías. IA local: MediaPipe Face Landmarker (Google), recursos estáticos alojados en la aplicación; sin API remota de fotos ni analítica.</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), view=$('view'), ctx=view.getContext('2d',{willReadFrequently:true});
+const state={mode:'face',anatMode:false,units:[],committed:null,draft:null,postUrl:null,postNonce:0,anchors:{},anchorPick:null,split:100,src:null,result:null,face:{},proposed:{},autoBusy:false,autoToken:0,demo:false,selected:'p1',segStage:null,segFirst:null,segROI:null,segSeed:null,segCandidate:null,donorMask:null,segBrush:'none',donor:[],target:[],closedD:false,closedT:false,edit:'donor',original:false,outlines:true,loading:false,nonce:0};
+const points=[['p1','Pupila (lado izq. imagen)'],['p2','Pupila (lado der. imagen)'],['hair','Trichion / implantación pelo'],['glabella','Glabela'],['subnasal','Subnasal'],['chin','Mentón'],['d1','Línea media dental: superior'],['d2','Línea media dental: inferior'],['m1','Comisura izq. imagen'],['m2','Comisura der. imagen']];
+const hypot=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), bounds=p=>({x:Math.min(...p.map(x=>x.x)),y:Math.min(...p.map(x=>x.y)),r:Math.max(...p.map(x=>x.x)),b:Math.max(...p.map(x=>x.y))});
+const center=p=>{const b=bounds(p);return{x:(b.x+b.r)/2,y:(b.y+b.b)/2}};
+function inside(x,y,p){let inPoly=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)inPoly=!inPoly}return inPoly}
+function edgeDistance(x,y,p){let d=Infinity;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],dx=b.x-a.x,dy=b.y-a.y;const t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1)));d=Math.min(d,Math.hypot(x-a.x-t*dx,y-a.y-t*dy))}return d}
+function polygonValid(p){if(p.length<3)return false;const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);let area=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];if(hypot(a,b)<1)return false;area+=a.x*b.y-b.x*a.y;for(let j=i+2;j<p.length;j++){if(i===0&&j===p.length-1)continue;const c=p[j],d=p[(j+1)%p.length];if(cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0&&Math.max(Math.min(a.x,b.x),Math.min(c.x,d.x))<=Math.min(Math.max(a.x,b.x),Math.max(c.x,d.x))&&Math.max(Math.min(a.y,b.y),Math.min(c.y,d.y))<=Math.min(Math.max(a.y,b.y),Math.max(c.y,d.y)))return false}}return Math.abs(area)>20}
+function say(t,error=false){$('status').textContent=t;$('status').classList.toggle('error',error)}
+function resetTooth(){resetSeg();resetAnchors();state.donor=[];state.target=[];state.closedD=false;state.closedT=false;state.edit='donor';state.result=null;state.outlines=true;for(const [id,v] of [['shiftX',0],['shiftY',0],['rotation',0],['scale',100]])$(id).value=v;syncValues();$('verify').textContent='Pulsa Componer para probar la rehabilitación.';$('verify').className=''}
+function clearAll(){state.nonce++;state.autoToken++;state.autoBusy=false;state.proposed={};state.demo=false;state.loading=false;$('file').disabled=false;$('demo').disabled=false;state.src=null;state.result=null;resetCase();$('photoZoom').value='100';state.face={};state.selected='p1';state.original=false;resetTooth();view.width=1;view.height=1;$('file').value='';say('Imagen retirada de la sesión.');render()}
+function load(source,isDemo=false){state.autoToken++;state.autoBusy=false;state.proposed={};state.demo=isDemo;$('photoZoom').value='100';view.width=source.width;view.height=source.height;ctx.drawImage(source,0,0);state.src=ctx.getImageData(0,0,view.width,view.height);resetCase();state.face={};state.selected='p1';state.original=false;resetTooth();say('Imagen abierta localmente. Selecciona una referencia o una máscara.');render()}
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>5*1024*1024||!f.size){say('Selecciona JPEG, PNG o WebP de hasta 5 MB.',true);e.target.value='';return}const token=++state.nonce;state.loading=true;$('file').disabled=true;$('demo').disabled=true;const url=URL.createObjectURL(f);try{const img=new Image();img.src=url;await img.decode();if(token!==state.nonce)return;if(img.naturalWidth<320||img.naturalHeight<320||img.naturalWidth*img.naturalHeight>12000000||Math.max(img.naturalWidth,img.naturalHeight)>6000)throw Error('Usa una imagen de al menos 320 × 320 y hasta 12 megapíxeles (lado máximo 6000 px).');load(img)}catch(err){if(token===state.nonce)say(err.message||'No se pudo leer la foto.',true)}finally{URL.revokeObjectURL(url);if(token===state.nonce){state.loading=false;$('file').disabled=false;$('demo').disabled=false}}});
+function makeDemo(){const c=document.createElement('canvas');c.width=800;c.height=800;const g=c.getContext('2d');g.fillStyle='#102235';g.fillRect(0,0,800,800);g.fillStyle='#d7ae96';g.beginPath();g.ellipse(400,392,255,340,0,0,Math.PI*2);g.fill();g.fillStyle='#725047';g.beginPath();g.ellipse(400,145,190,55,0,0,Math.PI*2);g.fill();for(const x of [285,515]){g.fillStyle='#f4e9e0';g.beginPath();g.ellipse(x,300,54,24,0,0,Math.PI*2);g.fill();g.fillStyle='#544d49';g.beginPath();g.arc(x,300,16,0,Math.PI*2);g.fill()}g.strokeStyle='#a87766';g.lineWidth=5;g.beginPath();g.moveTo(400,322);g.lineTo(376,419);g.lineTo(418,419);g.stroke();g.fillStyle='#9d645f';g.beginPath();g.ellipse(400,503,151,65,0,0,Math.PI*2);g.fill();g.fillStyle='#4a3234';g.beginPath();g.ellipse(400,502,137,43,0,0,Math.PI*2);g.fill();for(const x of [290,337,403,469]){if(x===403)continue;const grad=g.createLinearGradient(x,468,x+58,542);grad.addColorStop(0,'#d9c6ab');grad.addColorStop(.55,'#ede3cb');grad.addColorStop(1,'#ccbaa0');g.fillStyle=grad;g.beginPath();g.roundRect(x,469,x===337?61:45,x===337?66:55,7);g.fill()}g.fillStyle='#f4f6f8';g.font='16px system-ui';g.fillText('EJEMPLO ESQUEMÁTICO · NO PACIENTE',220,782);return c}
+$('demo').onclick=()=>{if(!state.loading){$('file').value='';load(makeDemo(),true);say('Ejemplo esquemático cargado. No es un caso clínico real.')}};
+$('clear').onclick=clearAll;
+function setMode(m,anatomical=false){if(m==='tooth'&&state.anatMode!==anatomical){state.anatMode=anatomical;resetAnchors();invalidate();state.outlines=true}state.mode=m;state.original=false;render();say(m==='face'?'Marca solo referencias anatómicas visibles.':anatomical?'Selecciona pieza FDI, máscara del homólogo y zona edéntula.':'Dibuja primero el contorno del diente homólogo y después el área edéntula.')}
+$('faceTab').onclick=()=>setMode('face');$('toothTab').onclick=()=>setMode('tooth',false);$('anatTab').onclick=()=>setMode('tooth',true);
+function line(a,b,color,dash=false){if(!a||!b)return;ctx.save();ctx.strokeStyle=color;ctx.lineWidth=Math.max(2,view.width/400);if(dash)ctx.setLineDash([view.width/80,view.width/100]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore()}
+function dot(p,color){ctx.save();ctx.fillStyle=color;ctx.strokeStyle='#102235';ctx.lineWidth=Math.max(1,view.width/600);ctx.beginPath();ctx.arc(p.x,p.y,Math.max(3,view.width/180),0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore()}
+function axisAt(p,v){const L=Math.hypot(view.width,view.height);return[{x:p.x-v.x*L,y:p.y-v.y*L},{x:p.x+v.x*L,y:p.y+v.y*L}]}
+function angle(a,b){return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}
+function norm(a){return ((a+270)%180+180)%180-90}
+function signed(a){return (a>=0?'+':'')+a.toFixed(1)+'°'}
+// Map only evaluated facial mesh anchors, never fabricate dental/hair points.
+function mapFaceProposals(faces,w,h){
+ if(!Array.isArray(faces)||faces.length!==1)throw Error(faces?.length>1?'Se detectaron varios rostros. Usa una fotografía de una sola persona.':'No se detectó un rostro con confianza suficiente.');
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<320||h<320)throw Error('Dimensiones insuficientes.');
+ const lm=faces[0];if(!Array.isArray(lm)||lm.length<478)throw Error('La malla no incluye los puntos necesarios.');
+ const get=i=>{const q=lm[i];if(!q||!Number.isFinite(q.x)||!Number.isFinite(q.y)||q.x<=0||q.x>=1||q.y<=0||q.y>=1)throw Error('Una referencia está fuera de la imagen. Usa una foto frontal no recortada.');return{x:q.x*w,y:q.y*h}};
+ const [p1,p2]=[get(468),get(473)].sort((a,b)=>a.x-b.x),[m1,m2]=[get(61),get(291)].sort((a,b)=>a.x-b.x);
+ const glabella=get(168),subnasal=get(2),chin=get(152);
+ const dip=hypot(p1,p2),roll=Math.atan2(p2.y-p1.y,p2.x-p1.x),ux=Math.cos(roll),uy=Math.sin(roll),nx=-uy,ny=ux;
+ const proj=(q,origin,x,y)=>(q.x-origin.x)*x+(q.y-origin.y)*y;
+ const mid={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2},mouth={x:(m1.x+m2.x)/2,y:(m1.y+m2.y)/2};
+ if(dip<24||Math.abs(roll)>Math.PI/6||Math.abs(proj(subnasal,mid,ux,uy))>dip*.52||proj(subnasal,mid,nx,ny)<dip*.12||proj(mouth,subnasal,nx,ny)<dip*.05||proj(chin,mouth,nx,ny)<dip*.1||hypot(m1,m2)<dip*.2)throw Error('Geometría no adecuada para propuestas fiables. Usa una foto frontal y marca manualmente las referencias.');
+ return {p1,p2,glabella,subnasal,chin,m1,m2};
+}
+function resetProposals(){state.autoToken++;state.autoBusy=false;state.proposed={};}
+function nextProposal(){const id=points.find(([key])=>state.proposed[key]);if(id)state.selected=id[0];}
+async function autoDetect(){
+ if(!state.src||state.demo||state.autoBusy||state.mode!=='face')return;
+ const token=++state.autoToken,source=state.src;
+ state.autoBusy=true;state.proposed={};state.original=false;render();say('Cargando modelo local. La foto no se envía a ningún servidor.');
+ try{
+   const engine=await import('./estetica-model/engine.mjs');
+   if(token!==state.autoToken||source!==state.src)return;
+   // The detector receives only pixels in a temporary canvas, never the source file or metadata.
+   const original=document.createElement('canvas');original.width=source.width;original.height=source.height;
+   original.getContext('2d').putImageData(source,0,0);
+   let input=original;const factor=Math.min(1,960/Math.max(source.width,source.height));
+   if(factor<1){input=document.createElement('canvas');input.width=Math.round(source.width*factor);input.height=Math.round(source.height*factor);input.getContext('2d').drawImage(original,0,0,input.width,input.height)}
+   let faces;
+   try{faces=await engine.detectLocalFace(input)}finally{if(input!==original){input.width=1;input.height=1}original.width=1;original.height=1}
+   if(token!==state.autoToken||source!==state.src)return;
+   const suggestions=mapFaceProposals(faces,source.width,source.height);
+   for(const [id,p] of Object.entries(suggestions))if(!state.face[id])state.proposed[id]=p;
+   nextProposal();say(Object.keys(state.proposed).length?'Revisa los puntos amarillos uno por uno. No se dibujan líneas ni se calculan valores con propuestas sin verificar.':'Las referencias sugeridas ya fueron marcadas manualmente.');
+ }catch(e){if(token===state.autoToken&&source===state.src)say('Detección no disponible o imagen no adecuada. '+(e instanceof Error&&e.message.startsWith('Se detectaron')?e.message:'Continúa con la marcación manual.'),true)}
+ finally{if(token===state.autoToken&&source===state.src){state.autoBusy=false;render()}}
+}
+$('autoDetect').onclick=autoDetect;
+$('acceptProposal').onclick=()=>{const id=state.selected;if(!state.proposed[id])return;state.face[id]=state.proposed[id];delete state.proposed[id];nextProposal();state.original=false;render();say('Punto verificado. Revisa las propuestas restantes o marca manualmente las referencias.')};
+$('rejectProposal').onclick=()=>{delete state.proposed[state.selected];nextProposal();render();say('Propuesta omitida. Puedes marcar el punto manualmente.')};
+$('clearProposals').onclick=()=>{resetProposals();render();say('Propuestas descartadas. Se conservan las referencias verificadas.')};
+function faceOverlay(){const p=state.face;const pupil=p.p1&&p.p2&&hypot(p.p1,p.p2)>2?angle(p.p1,p.p2):null;const r=(pupil??0)*Math.PI/180,v={x:Math.cos(r),y:Math.sin(r)},n={x:-v.y,y:v.x};if(pupil!==null){const mid={x:(p.p1.x+p.p2.x)/2,y:(p.p1.y+p.p2.y)/2};line(...axisAt(mid,v),'#40d5e6')}if(p.glabella&&p.chin&&hypot(p.glabella,p.chin)>2){const a=angle(p.glabella,p.chin)*Math.PI/180;line(...axisAt(p.glabella,{x:Math.cos(a),y:Math.sin(a)}),'#e7c297')}if(pupil!==null)for(const id of ['hair','glabella','subnasal','chin'])if(p[id])line(...axisAt(p[id],v),'#e7c297',true);if(p.d1&&p.d2)line(p.d1,p.d2,'#80e5aa');if(p.m1&&p.m2)line(p.m1,p.m2,'#80e5aa',true);for(const [id,q] of Object.entries(p))dot(q,id.startsWith('p')?'#40d5e6':id.startsWith('d')||id.startsWith('m')&&id!=='menton'?'#80e5aa':'#e7c297');
+for(const [id,q] of Object.entries(state.proposed)){ctx.save();ctx.strokeStyle='#f6c44c';ctx.lineWidth=Math.max(2,view.width/350);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(5,view.width/100),0,Math.PI*2);ctx.stroke();if(id===state.selected){ctx.beginPath();ctx.arc(q.x,q.y,Math.max(9,view.width/65),0,Math.PI*2);ctx.stroke()}ctx.restore()}
+const metrics=[];if(pupil!==null)metrics.push(['Inclinación bipupilar (foto)',signed(norm(pupil))]);if(p.m1&&p.m2&&hypot(p.m1,p.m2)>2&&pupil!==null)metrics.push(['Comisuras vs. bipupilar',signed(norm(angle(p.m1,p.m2)-pupil))]);if(p.d1&&p.d2&&p.glabella&&p.chin&&hypot(p.d1,p.d2)>2&&hypot(p.glabella,p.chin)>2)metrics.push(['Eje dental vs. eje facial',signed(norm(angle(p.d1,p.d2)-angle(p.glabella,p.chin)))]);if(pupil!==null&&['hair','glabella','subnasal','chin'].every(id=>p[id])){const project=q=>q.x*n.x+q.y*n.y,asc=['hair','glabella','subnasal','chin'].map(id=>project(p[id]));const parts=[asc[1]-asc[0],asc[2]-asc[1],asc[3]-asc[2]];if(parts.every(x=>x>0)){const total=parts.reduce((a,b)=>a+b,0);metrics.push(['Tercios superior / medio / inferior',parts.map(x=>(x/total*100).toFixed(1)+'%').join(' / ')])}}$('metrics').replaceChildren(...metrics.map(([a,b])=>{const row=document.createElement('div');row.className='metric';const label=document.createElement('span'),val=document.createElement('strong');label.textContent=a;val.textContent=b;row.append(label,val);return row}));}
+function polygonDraw(p,color,closed){for(let i=1;i<p.length;i++)line(p[i-1],p[i],color);if(closed&&p.length>2)line(p[p.length-1],p[0],color);for(const q of p)dot(q,color)}
+function render(){const has=!!state.src;$('photoZoom').disabled=!has;const zoom=Number($('photoZoom').value)||100;$('stage').classList.toggle('zoomed',zoom>100);if(view.style){view.style.width=zoom+'%';view.style.maxWidth=zoom>100?'none':'100%';}syncSegUI();syncAnatUI();view.hidden=!has;$('empty').hidden=has;$('clear').disabled=!has&&!state.loading;$('facePanel').hidden=state.mode!=='face';$('toothPanel').hidden=state.mode!=='tooth';$('faceTab').setAttribute('aria-pressed',String(state.mode==='face'));$('toothTab').setAttribute('aria-pressed',String(state.mode==='tooth'&&!state.anatMode));$('original').disabled=!has;$('original').setAttribute('aria-pressed',String(state.original));$('original').textContent=state.original?'Ver trabajo':'Ver original';$('download').textContent=state.mode==='tooth'&&state.anatMode?'Exportar unidades aprobadas':'Exportar PNG';$('download').disabled=!has||state.original||(state.mode==='tooth'?(state.anatMode?!state.committed||!!state.draft:!state.result):!Object.keys(state.face).length||Object.keys(state.proposed).length>0||state.autoBusy);
+if(has){const clinical=state.mode==='tooth'&&state.anatMode&&!state.original?state.result||state.committed:null;
+ if(clinical&&!state.outlines&&state.split<100){ctx.putImageData(state.src,0,0);const cutoff=Math.round(view.width*(1-state.split/100));if(cutoff<view.width)ctx.putImageData(clinical,0,0,cutoff,0,view.width-cutoff,view.height);if(cutoff>0&&cutoff<view.width)line({x:cutoff,y:0},{x:cutoff,y:view.height},'#ffffff')}
+ else ctx.putImageData(clinical|| (state.mode==='tooth'&&!state.original&&state.result?state.result:state.src),0,0);
+ if(state.mode==='face'&&!state.original)faceOverlay();else if(state.mode==='tooth'&&!state.original&&state.outlines){if(state.donorMask)drawMask(state.donorMask);else polygonDraw(state.donor,'#40d5e6',state.closedD);if(state.segStage)drawSeg();polygonDraw(state.target,'#e7c297',state.closedT);if(state.anatMode)drawAnat()}}if(!has||state.mode!=='face'||state.original)$('metrics').replaceChildren();
+for(const b of $('landmarks').children){b.disabled=!has;b.setAttribute('aria-pressed',String(b.dataset.point===state.selected));b.classList.toggle('marked',!!state.face[b.dataset.point]);b.classList.toggle('proposed',!!state.proposed[b.dataset.point])}
+const pending=Object.keys(state.proposed).length;$('autoDetect').disabled=!has||state.demo||state.autoBusy;$('autoDetect').textContent=state.autoBusy?'Detectando…':'Detectar referencias';$('acceptProposal').disabled=!state.proposed[state.selected];$('rejectProposal').disabled=!state.proposed[state.selected];$('clearProposals').disabled=!pending&&!state.autoBusy;$('aiState').textContent=state.autoBusy?'Cargando / ejecutando el modelo en el dispositivo.':pending?pending+' propuestas pendientes de revisión. La exportación facial espera tu revisión.':state.demo?'El ejemplo esquemático se revisa manualmente.':'Las referencias confirmadas se dibujan con sus líneas. La detección automática no sustituye la revisión anatómica.';$('aiState').classList.toggle('pending',pending>0);$('removePoint').disabled=!has||!state.face[state.selected];$('resetFace').disabled=!Object.keys(state.face).length&&!pending&&!state.autoBusy;$('donorEdit').disabled=!has;$('donorDone').disabled=!has||state.edit!=='donor'||state.donor.length<3;$('targetEdit').disabled=!has||!state.closedD;$('targetDone').disabled=!has||state.edit!=='target'||state.target.length<3;$('undo').disabled=!has||!state.edit||!state[state.edit].length;$('resetTooth').disabled=!has||(!state.donor.length&&!state.target.length&&!state.segStage);$('donorStep').classList.toggle('active',state.edit==='donor'||!!state.segStage);$('targetStep').classList.toggle('active',state.edit==='target');$('adjust').hidden=!state.closedD||!state.closedT;$('outlines').setAttribute('aria-pressed',String(state.outlines));$('outlines').textContent=state.outlines?'Ocultar máscaras':'Mostrar máscaras'}
+for(const [id,label] of points){const b=document.createElement('button');b.textContent=label;b.dataset.point=id;b.onclick=()=>{state.selected=id;state.original=false;render();say('Marca: '+label)};$('landmarks').appendChild(b)}
+$('removePoint').onclick=()=>{delete state.face[state.selected];render()};$('resetFace').onclick=()=>{resetProposals();state.face={};state.selected='p1';render()};
+view.addEventListener('click',e=>{if(!state.src||state.original)return;const r=view.getBoundingClientRect(),p={x:Math.max(0,Math.min(view.width-1,(e.clientX-r.left)*view.width/r.width)),y:Math.max(0,Math.min(view.height-1,(e.clientY-r.top)*view.height/r.height))};if(state.mode==='face'){state.face[state.selected]=p;delete state.proposed[state.selected];const idx=points.findIndex(x=>x[0]===state.selected);state.selected=points[Math.min(idx+1,points.length-1)][0];say('Punto marcado. Siguiente: '+points.find(x=>x[0]===state.selected)[1])}else if(state.segStage){segClick(p)}else if(state.anatMode&&state.anchorPick){markAnatPoint(p)}else if(state.edit){if(state[state.edit].length>=80){say('Máximo 80 puntos por contorno.',true);return}state[state.edit].push(p);state.result=null;say('Contorno: '+state[state.edit].length+' puntos. Cierra cuando esté completo.')}render()});
+function invalidate(){state.result=null;state.draft=null;state.split=100;$('comparison').value=100;$('reviewColor').checked=false;$('anatStatus').textContent='Marca los puntos y revisa la composición antes de aprobarla.';$('verify').textContent='Pulsa Componer para actualizar el ensayo.';$('verify').className=''}
+$('donorEdit').onclick=()=>{resetSeg();resetAnchors();state.outlines=true;state.donor=[];state.closedD=false;state.target=[];state.closedT=false;state.edit='donor';state.original=false;invalidate();render()};$('donorDone').onclick=()=>{if(!polygonValid(state.donor)){say('Contorno inválido. Evita cruces y marcas repetidas.',true);return}state.closedD=true;state.edit='target';say('Ahora delimita solo la zona edéntula.');render()};
+$('targetEdit').onclick=()=>{resetAnchors();state.outlines=true;state.target=[];state.closedT=false;state.edit='target';state.original=false;invalidate();render()};$('targetDone').onclick=()=>{if(!polygonValid(state.target)){say('Zona inválida. Evita cruces y marcas repetidas.',true);return}state.closedT=true;state.edit=null;say('Máscaras cerradas. Ajusta y compón el ensayo.');render()};
+$('undo').onclick=()=>{if(state.edit){state[state.edit].pop();invalidate();render()}};$('resetTooth').onclick=()=>{resetTooth();state.original=false;render()};
+function syncValues(){for(const [k,s] of [['shiftX','%'],['shiftY','%'],['rotation','°'],['scale','%']])$(k+'Out').textContent=$(k).value+s}
+for(const k of ['shiftX','shiftY','rotation','scale'])$(k).oninput=()=>{syncValues();invalidate();render()};
+function compose(){const src=state.src;if(!src||!state.closedD||!state.closedT)return;const d=state.donor,t=state.target,db=bounds(d),tb=bounds(t),dc=center(d),tc=center(t),w=src.width,h=src.height;const s=Number($('scale').value)/100,a=Number($('rotation').value)*Math.PI/180,co=Math.cos(a),si=Math.sin(a);tc.x+=Number($('shiftX').value)/100*(db.r-db.x);tc.y+=Number($('shiftY').value)/100*(db.b-db.y);const out=new ImageData(new Uint8ClampedArray(src.data),w,h);let changed=0,overlap=false;const left=Math.max(0,Math.floor(tb.x)),right=Math.min(w-1,Math.ceil(tb.r)),top=Math.max(0,Math.floor(tb.y)),bottom=Math.min(h-1,Math.ceil(tb.b));
+for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){if(!inside(x+.5,y+.5,t))continue;if(donorContains(x+.5,y+.5)){overlap=true;break}const rx=(x+.5-tc.x)/s,ry=(y+.5-tc.y)/s,sx=dc.x-(co*rx+si*ry),sy=dc.y+(-si*rx+co*ry),ix=Math.floor(sx),iy=Math.floor(sy);if(ix<0||ix>=w||iy<0||iy>=h||!donorContains(ix+.5,iy+.5))continue;const i=(y*w+x)*4,j=(iy*w+ix)*4;if(src.data[j+3]!==255||src.data[i+3]!==255)continue;const blend=Math.min(1,edgeDistance(x+.5,y+.5,t)/1.5,donorBoundaryDistance(ix+.5,iy+.5)/1.5);let diff=false;for(let k=0;k<3;k++){out.data[i+k]=Math.round(src.data[i+k]*(1-blend)+src.data[j+k]*blend);diff=diff||out.data[i+k]!==src.data[i+k]}if(diff)changed++}
+if(overlap){invalidate();say('Las máscaras se superponen. Redibuja la zona para no modificar el diente de referencia.',true);render();return}
+let outside=0;for(let i=0;i<src.data.length;i+=4){if(out.data[i]===src.data[i]&&out.data[i+1]===src.data[i+1]&&out.data[i+2]===src.data[i+2]&&out.data[i+3]===src.data[i+3])continue;const n=i/4,x=n%w,y=Math.floor(n/w);if(!inside(x+.5,y+.5,t))outside++}
+if(outside||!changed){invalidate();say(outside?'Error de integridad: se bloqueó el resultado.':'No hay píxeles modificados. Revisa la posición y las máscaras.',true);render();return}state.result=out;state.original=false;state.outlines=false;$('verify').textContent='Integridad: 0 píxeles RGBA alterados fuera de la máscara; '+changed.toLocaleString('es-CL')+' píxeles de la zona cambiaron.';$('verify').className='ok';say('Ensayo local compuesto. Revisa altura, contorno y naturalidad antes de exportar.');render()}
+$('apply').onclick=compose;$('outlines').onclick=()=>{state.outlines=!state.outlines;render()};$('original').onclick=()=>{state.original=!state.original;render()};
+$('download').onclick=()=>{if(!state.src||state.original)return;const c=document.createElement('canvas');c.width=view.width;c.height=view.height;const g=c.getContext('2d');if(state.mode==='tooth'){const result=state.anatMode?(state.draft?null:state.committed):state.result;if(!result)return;g.putImageData(result,0,0)}else{if(!Object.keys(state.face).length||Object.keys(state.proposed).length||state.autoBusy)return;g.drawImage(view,0,0)}const suffix=state.mode==='tooth'?(state.anatMode?'simulacion-postratamiento-aprobada':'ensayo-unitario'):'referencias-faciales';c.toBlob(b=>{if(!b)return;const a=document.createElement('a'),url=URL.createObjectURL(b);a.download=suffix+'-evaluacion.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),500)},'image/png')};
+// Deterministic, click-guided segmentation in local image pixels.
+// It does not infer tooth identity or anatomy from a trained dental model.
+const SEG_MAX_AREA=500000;
+function makeROI(a,b,w,h){
+ const x=Math.max(0,Math.floor(Math.min(a.x,b.x))),y=Math.max(0,Math.floor(Math.min(a.y,b.y)));
+ const r=Math.min(w,Math.ceil(Math.max(a.x,b.x))),bot=Math.min(h,Math.ceil(Math.max(a.y,b.y)));
+ const width=r-x,height=bot-y;if(width<10||height<10)throw Error('El recuadro debe medir al menos 10 × 10 píxeles.');
+ if(width*height>SEG_MAX_AREA)throw Error('El recuadro es demasiado grande. Acércalo al diente de referencia.');
+ return{x,y,width,height};
+}
+function rgbLab(r,g,b){
+ const lin=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};
+ const R=lin(r),G=lin(g),B=lin(b),f=v=>v>216/24389?Math.cbrt(v):((24389/27)*v+16)/116;
+ const X=f((.4124564*R+.3575761*G+.1804375*B)/.95047),Y=f(.2126729*R+.7151522*G+.072175*B),Z=f((.0193339*R+.119192*G+.9503041*B)/1.08883);
+ return[116*Y-16,500*(X-Y),200*(Y-Z)];
+}
+function maskContains(m,x,y){
+ const ix=Math.floor(x)-m.x,iy=Math.floor(y)-m.y;
+ return ix>=0&&iy>=0&&ix<m.width&&iy<m.height&&m.mask[iy*m.width+ix]===1;
+}
+function maskBorderDistance(m,x,y){
+ if(!maskContains(m,x,y))return 0;
+ let distance=2;
+ for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+  if((dx||dy)&&!maskContains(m,x+dx,y+dy))distance=Math.min(distance,Math.max(.5,Math.hypot(dx,dy)-.5));
+ }
+ return distance;
+}
+function maskQuality(m){
+ const {width:w,height:h,mask}=m;let area=0,border=0,minX=w,minY=h,maxX=-1,maxY=-1,first=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(mask[y*w+x]){
+  if(first<0)first=y*w+x;area++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+  if(x===0||y===0||x===w-1||y===h-1)border++;
+ }
+ let connected=0;
+ if(first>=0){const queue=new Int32Array(w*h),seen=new Uint8Array(w*h);let head=0,tail=1;queue[0]=first;seen[first]=1;
+  while(head<tail){const i=queue[head++],x=i%w,y=Math.floor(i/w);connected++;
+   for(const j of [x>0?i-1:-1,x+1<w?i+1:-1,y>0?i-w:-1,y+1<h?i+w:-1])if(j>=0&&!seen[j]&&mask[j]){seen[j]=1;queue[tail++]=j}
+  }
+ }
+ const reason=area<30?'La selección es demasiado pequeña.':border?'La máscara toca el límite del recuadro. Amplía el recuadro o retira los píxeles del borde.':connected!==area?'Hay fragmentos separados. Corrige la máscara y conserva un solo diente.':area>w*h*.88?'La selección ocupa casi todo el recuadro. Delimita mejor el diente.':'';
+ return{area,border,connected,ok:!reason,reason,bounds:area?{x:m.x+minX,y:m.y+minY,r:m.x+maxX+1,b:m.y+maxY+1}:null};
+}
+function segmentTooth(src,roi,seed,tolerance=26){
+ const {x,y,width:w,height:h}=roi,n=w*h;
+ if(!Number.isInteger(x)||!Number.isInteger(y)||!Number.isInteger(w)||!Number.isInteger(h)||w<10||h<10||n>SEG_MAX_AREA||x<0||y<0||x+w>src.width||y+h>src.height)throw Error('Recuadro inválido.');
+ const sx=Math.floor(seed.x)-x,sy=Math.floor(seed.y)-y;
+ if(sx<1||sy<1||sx>=w-1||sy>=h-1)throw Error('Marca una muestra dentro del diente, lejos del borde.');
+ if(!Number.isFinite(tolerance)||tolerance<8||tolerance>50)throw Error('Tolerancia inválida.');
+ const labs=new Float32Array(n*3),valid=new Uint8Array(n),mask=new Uint8Array(n);
+ for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
+   const k=yy*w+xx,i=((y+yy)*src.width+x+xx)*4;
+   if(src.data[i+3]!==255)continue;
+   const c=rgbLab(src.data[i],src.data[i+1],src.data[i+2]);valid[k]=1;labs.set(c,k*3);
+ }
+ const start=sy*w+sx;if(!valid[start])throw Error('La muestra no contiene píxeles opacos.');
+ const median=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)],samples=[[],[],[]];
+ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   const k=(sy+dy)*w+sx+dx;if(valid[k])for(let c=0;c<3;c++)samples[c].push(labs[k*3+c]);
+ }
+ const ref=samples.map(median),dist=(a,b,c,d,e,f)=>Math.hypot(.72*(a-d),b-e,c-f);
+ const seedDist=k=>dist(labs[k*3],labs[k*3+1],labs[k*3+2],...ref);
+ const pairDist=(i,k)=>dist(labs[i*3],labs[i*3+1],labs[i*3+2],labs[k*3],labs[k*3+1],labs[k*3+2]);
+ const edge=Math.max(5,tolerance*.66);
+ // Seed must itself be consistent with its surrounding color sample.
+ if(seedDist(start)>tolerance)throw Error('La muestra está sobre un reflejo o borde. Selecciona una zona homogénea.');
+ const queue=new Int32Array(n);let head=0,tail=1;queue[0]=start;mask[start]=1;
+ while(head<tail){const i=queue[head++],xx=i%w,yy=Math.floor(i/w);
+  for(const k of [xx>0?i-1:-1,xx+1<w?i+1:-1,yy>0?i-w:-1,yy+1<h?i+w:-1]){
+   if(k<0||mask[k]||!valid[k]||seedDist(k)>tolerance||pairDist(i,k)>edge)continue;
+   mask[k]=1;queue[tail++]=k;
+  }
+ }
+ const candidate={x,y,width:w,height:h,mask,seed:{x:seed.x,y:seed.y}};candidate.quality=maskQuality(candidate);return candidate;
+}
+function paintToothMask(m,p,radius,add,src){
+ const cx=Math.floor(p.x)-m.x,cy=Math.floor(p.y)-m.y,r=Math.max(1,Math.round(radius));
+ for(let yy=Math.max(0,cy-r);yy<=Math.min(m.height-1,cy+r);yy++)for(let xx=Math.max(0,cx-r);xx<=Math.min(m.width-1,cx+r);xx++){
+   if((xx-cx)**2+(yy-cy)**2>r*r)continue;
+   if(add&&src.data[((m.y+yy)*src.width+m.x+xx)*4+3]!==255)continue;
+   m.mask[yy*m.width+xx]=add?1:0;
+ }
+ m.quality=maskQuality(m);return m;
+}
+function donorContains(x,y){return state.donorMask?maskContains(state.donorMask,x,y):inside(x,y,state.donor)}
+function donorBoundaryDistance(x,y){return state.donorMask?maskBorderDistance(state.donorMask,x,y):edgeDistance(x,y,state.donor)}
+function resetSeg(){state.segStage=null;state.segFirst=null;state.segROI=null;state.segSeed=null;state.segCandidate=null;state.donorMask=null;state.segBrush='none';$('segTol').value=26;$('brushSize').value=5;$('segTolOut').textContent='26';$('brushSizeOut').textContent='5%'}
+function startSeg(){
+ if(!state.src)return;resetSeg();resetAnchors();state.donor=[];state.target=[];state.closedD=false;state.closedT=false;state.edit=null;state.segStage='roi0';state.outlines=true;state.original=false;invalidate();say('Marca una esquina del recuadro alrededor del diente homólogo.');render();
+}
+function recalcSeg(){
+ if(!state.src||!state.segROI||!state.segSeed)return;
+ state.segCandidate=null;state.segBrush='none';state.segStage='review';
+ try{
+  state.segCandidate=segmentTooth(state.src,state.segROI,state.segSeed,Number($('segTol').value));
+  say(state.segCandidate.quality.ok?'Contorno propuesto. Revisa que incluya solamente el diente homólogo.':state.segCandidate.quality.reason,!state.segCandidate.quality.ok);
+ }catch(e){say(e.message||'No se pudo segmentar. Usa el contorno manual.',true)}
+ render();
+}
+function segClick(p){
+ if(state.segStage==='roi0'){state.segFirst=p;state.segStage='roi1';say('Marca la esquina opuesta del recuadro. Deja margen alrededor del diente.')}
+ else if(state.segStage==='roi1'){try{state.segROI=makeROI(state.segFirst,p,state.src.width,state.src.height);state.segStage='seed';say('Toca una zona homogénea del esmalte en el centro del diente.')}catch(e){say(e.message,true)}}
+ else if(state.segStage==='seed'){state.segSeed=p;recalcSeg()}
+ else if(state.segStage==='review'&&state.segCandidate){
+  if(state.segBrush==='none'){say('Usa Añadir o Borrar máscara para corregir el contorno.');return}
+  if(p.x<state.segROI.x||p.y<state.segROI.y||p.x>=state.segROI.x+state.segROI.width||p.y>=state.segROI.y+state.segROI.height){say('El pincel solo actúa dentro del recuadro.',true);return}
+  const r=Math.max(1,Math.min(state.segROI.width,state.segROI.height)*Number($('brushSize').value)/100);
+  paintToothMask(state.segCandidate,p,r,state.segBrush==='add',state.src);
+  say(state.segCandidate.quality.ok?'Máscara corregida. Revisa el contorno completo.':state.segCandidate.quality.reason,!state.segCandidate.quality.ok);
+ }
+}
+function acceptSeg(){
+ const m=state.segCandidate;if(!m||!state.src||state.segStage!=='review')return;
+ m.quality=maskQuality(m);if(!m.quality.ok){say(m.quality.reason,true);render();return}
+ // The rectangular extent is for alignment only. The raster is the authoritative mask.
+ const b=m.quality.bounds;state.donor=[{x:b.x,y:b.y},{x:b.r,y:b.y},{x:b.r,y:b.b},{x:b.x,y:b.b}];
+ state.donorMask={x:m.x,y:m.y,width:m.width,height:m.height,mask:new Uint8Array(m.mask)};
+ state.segStage=null;state.segCandidate=null;state.segBrush='none';state.segROI=null;state.segSeed=null;state.segFirst=null;
+ state.closedD=true;state.edit='target';state.target=[];state.closedT=false;invalidate();say('Máscara del homólogo aprobada. Ahora delimita únicamente el espacio edéntulo.');render();
+}
+function drawMask(m){
+ ctx.save();ctx.fillStyle='rgba(17,172,192,0.34)';for(let y=0;y<m.height;y++){let start=-1;
+  for(let x=0;x<=m.width;x++){const on=x<m.width&&m.mask[y*m.width+x];if(on&&start<0)start=x;if(!on&&start>=0){ctx.fillRect(m.x+start,m.y+y,x-start,1);start=-1}}
+ }
+ // Mark the actual boundary, not the bounding box.
+ ctx.fillStyle='#4cdce8';for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)if(m.mask[y*m.width+x]&&(!maskContains(m,m.x+x-1,m.y+y)||!maskContains(m,m.x+x+1,m.y+y)||!maskContains(m,m.x+x,m.y+y-1)||!maskContains(m,m.x+x,m.y+y+1)))ctx.fillRect(m.x+x,m.y+y,1,1);
+ ctx.restore();
+}
+function drawSeg(){
+ if(state.segFirst&&!state.segROI)dot(state.segFirst,'#e7c297');
+ if(state.segROI){const {x,y,width,height}=state.segROI;polygonDraw([{x,y},{x:x+width,y},{x:x+width,y:y+height},{x,y:y+height}],'#e7c297',true)}
+ if(state.segCandidate)drawMask(state.segCandidate);if(state.segSeed)dot(state.segSeed,'#f6c44c');
+}
+function syncSegUI(){
+ const active=!!state.segStage,c=state.segCandidate,has=!!state.src;
+ $('segmentStart').disabled=!has;$('segControls').hidden=!active;$('segReview').hidden=state.segStage!=='review';
+ $('segRecalc').disabled=!state.segSeed;$('segReseed').disabled=!state.segROI;$('segAccept').disabled=!c||!c.quality.ok;
+ $('brushAdd').disabled=!c;$('brushErase').disabled=!c;$('brushAdd').setAttribute('aria-pressed',String(state.segBrush==='add'));$('brushErase').setAttribute('aria-pressed',String(state.segBrush==='erase'));
+ $('segStageText').textContent=state.segStage==='roi0'?'1 de 3 · Marca primera esquina':state.segStage==='roi1'?'2 de 3 · Marca esquina opuesta':state.segStage==='seed'?'3 de 3 · Toca el color del esmalte':'Revisa y corrige la máscara';
+ $('segQuality').textContent=c?(c.quality.area.toLocaleString('es-CL')+' píxeles seleccionados. '+(c.quality.ok?'Contorno conectado y contenido en el recuadro; revisa anatomía.':c.quality.reason)):'Aún no hay máscara candidata.';
+ $('segQuality').classList.toggle('error',!!c&&!c.quality.ok);
+}
+$('segmentStart').onclick=startSeg;$('segRecalc').onclick=recalcSeg;$('segAccept').onclick=acceptSeg;
+$('segReseed').onclick=()=>{state.segStage='seed';state.segCandidate=null;state.segSeed=null;state.segBrush='none';say('Selecciona una nueva muestra de esmalte.');render()};
+$('brushAdd').onclick=()=>{state.segBrush=state.segBrush==='add'?'none':'add';render()};$('brushErase').onclick=()=>{state.segBrush=state.segBrush==='erase'?'none':'erase';render()};
+$('segTol').oninput=()=>{$('segTolOut').textContent=$('segTol').value};$('brushSize').oninput=()=>{$('brushSizeOut').textContent=$('brushSize').value+'%'};
+
+// Conservative post-treatment photographic compositing. All source samples are
+// taken from the decoded original and its approved homologous-tooth mask.
+const ANCHOR_LABELS={dI:'Borde incisal/cuspídeo del homólogo',dC:'Centro cervical del homólogo',tI:'Borde incisal/cuspídeo proyectado',tC:'Centro cervical proyectado',planeA:'Referencia del plano incisal 1',planeB:'Referencia del plano incisal 2',color:'Esmalte remanente de referencia'};
+const fdiHomolog=fdi=>/^[1-4][1-8]$/.test(String(fdi))?({1:2,2:1,3:4,4:3}[String(fdi)[0]]+String(fdi)[1]):null;
+const central=fdi=>fdi==='11'||fdi==='21';
+const vec=(a,b)=>({x:b.x-a.x,y:b.y-a.y}),dot2=(a,b)=>a.x*b.x+a.y*b.y,mul=(a,s)=>({x:a.x*s,y:a.y*s}),add=(a,b)=>({x:a.x+b.x,y:a.y+b.y}),unit=v=>{const d=Math.hypot(v.x,v.y);if(d<1)return null;return mul(v,1/d)},perp=v=>({x:-v.y,y:v.x});
+function anatomicalGeometry(fdi,a,donorTest,targetTest){
+ if(!fdiHomolog(fdi))throw Error('Selecciona el diente ausente mediante su número FDI.');
+ for(const k of ['dI','dC','tI','tC'])if(!a[k]||!Number.isFinite(a[k].x)||!Number.isFinite(a[k].y))throw Error('Marca los cuatro puntos anatómicos del homólogo y el destino.');
+ if(!donorTest(a.dI.x,a.dI.y)||!donorTest(a.dC.x,a.dC.y))throw Error('Los puntos del homólogo deben quedar dentro de su máscara confirmada.');
+ if(!targetTest(a.tI.x,a.tI.y)||!targetTest(a.tC.x,a.tC.y))throw Error('Los puntos de destino deben quedar dentro de la zona edéntula.');
+ const height=hypot(a.dI,a.dC);if(height<12)throw Error('La imagen o la altura aparente es insuficiente. Usa una fotografía de mayor resolución.');
+ const dv=unit(vec(a.dI,a.dC)),dn=perp(dv);let targetI={...a.tI},snap=0,plane=null;
+ if(central(fdi)){
+  if(!a.planeA||!a.planeB||hypot(a.planeA,a.planeB)<Math.max(12,height*.45))throw Error('En incisivos centrales superiores marca dos referencias visibles del plano incisal, no el borde de la imagen.');
+  plane=unit(vec(a.planeA,a.planeB));const pn=perp(plane);snap=dot2(vec(a.dI,targetI),pn);
+  if(Math.abs(snap)>height*.20)throw Error('El nivel marcado difiere demasiado del homólogo. Revisa la referencia incisal y la zona edéntula.');
+  // Snap the incisal reference to the line through the homologous incisal point,
+  // parallel to the clinician-defined incisal plane. No horizontal-image assumption.
+  targetI=add(targetI,mul(pn,-snap));
+ }
+ if(!targetTest(targetI.x,targetI.y))throw Error('El nivel incisal equivalente queda fuera de la máscara de destino. Redibuja la zona sin invadir tejidos vecinos.');
+ const tv=unit(vec(targetI,a.tC));if(!tv)throw Error('El eje cervical-incisal del destino no es válido.');
+ const tn=perp(tv),plannedC=add(targetI,mul(tv,height)),mismatch=hypot(plannedC,a.tC);
+ if(mismatch>Math.max(3,height*.15)||!targetTest(plannedC.x,plannedC.y))throw Error('El espacio marcado no admite la misma altura fotográfica del homólogo. Revisa los puntos y la máscara; no se deforma el diente para hacerlo caber.');
+ if(Math.abs(dot2(dv,tv))<.65||dot2(dv,tv)<0)throw Error('Los ejes dentales difieren excesivamente o están invertidos. Revisa los puntos cervicales e incisales.');
+ return{height,targetHeight:hypot(targetI,plannedC),dI:a.dI,dv,dn,tI:targetI,tv,tn,plannedC,plane,snap,mismatch};
+}
+function labRgb(L,a,b){
+ const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,inv=v=>v**3>216/24389?v**3:(116*v-16)/(24389/27);
+ const X=.95047*inv(fx),Y=inv(fy),Z=1.08883*inv(fz),gamma=v=>255*(v<=.0031308?12.92*v:1.055*Math.max(0,v)**(1/2.4)-.055);
+ return[gamma(3.2404542*X-1.5371385*Y-.4985314*Z),gamma(-.969266*X+1.8760108*Y+.041556*Z),gamma(.0556434*X-.2040259*Y+1.0572252*Z)].map(v=>Math.max(0,Math.min(255,v)));
+}
+function enamelSample(src,p,allow=()=>true){
+ const x=Math.floor(p.x),y=Math.floor(p.y),samples=[[],[],[]];
+ for(let yy=y-2;yy<=y+2;yy++)for(let xx=x-2;xx<=x+2;xx++){
+  if(xx<0||yy<0||xx>=src.width||yy>=src.height||!allow(xx+.5,yy+.5))continue;
+  const i=(yy*src.width+xx)*4;if(src.data[i+3]!==255)continue;
+  const c=rgbLab(src.data[i],src.data[i+1],src.data[i+2]);
+  // Reject obvious deep shadows/saturated highlights as color references.
+  if(c[0]<12||c[0]>97)continue;for(let k=0;k<3;k++)samples[k].push(c[k]);
+ }
+ if(samples[0].length<8)throw Error('No hay una muestra de esmalte suficiente. Evita sombras, bordes, encía y reflejos.');
+ const med=v=>v.sort((a,b)=>a-b)[Math.floor(v.length/2)];return samples.map(med);
+}
+function colorShift(src,g,a,enabled,allowedDonor,allowedRef){
+ if(!enabled)return[0,0,0];
+ if(!a.color)throw Error('Marca una muestra de esmalte natural remanente.');
+ if(!allowedRef(a.color.x,a.color.y))throw Error('La referencia cromática no puede estar en una zona rehabilitada.');
+ const middle=add(g.dI,mul(g.dv,g.height*.5)),source=enamelSample(src,middle,allowedDonor),reference=enamelSample(src,a.color,allowedRef);
+ const clamp=(v,l,r)=>Math.max(l,Math.min(r,v));
+ // Numeric image-space limit only, not a calibrated shade-guide increment.
+ // Lightening can never exceed the measured remnant reference or +2 L*.
+ const maxLight=reference[0]>=92||source[0]>=92?0:Math.max(0,Math.min(2,92-source[0]));
+ return[clamp(reference[0]-source[0],-3,maxLight),clamp(reference[1]-source[1],-2,2),clamp(reference[2]-source[2],-2,2)];
+}
+function maskedBilinear(src,x,y,allowed){
+ // Pixel centers are at i+.5. Every contributing sample must be opaque
+ // and inside the approved donor mask; no fringe from gingiva/background.
+ if(!allowed(x,y))return null;const px=x-.5,py=y-.5,ix=Math.floor(px),iy=Math.floor(py),fx=px-ix,fy=py-iy,total=[0,0,0];let sum=0;
+ for(const [dx,dy,weight] of [[0,0,(1-fx)*(1-fy)],[1,0,fx*(1-fy)],[0,1,(1-fx)*fy],[1,1,fx*fy]]){
+   if(weight<=0)continue;const xx=ix+dx,yy=iy+dy;if(xx<0||yy<0||xx>=src.width||yy>=src.height||!allowed(xx+.5,yy+.5))continue;
+   const k=(yy*src.width+xx)*4;if(src.data[k+3]!==255)continue;
+   sum+=weight;for(let c=0;c<3;c++)total[c]+=src.data[k+c]*weight;
+ }
+ return sum>=.5?total.map(v=>v/sum):null;
+}
+function samePixel(a,b,i){return a[i]===b[i]&&a[i+1]===b[i+1]&&a[i+2]===b[i+2]&&a[i+3]===b[i+3]}
+function verifyCase(original,result,regions){
+ if(!result||result.width!==original.width||result.height!==original.height)return{outside:Infinity,changed:0};
+ let outside=0,changed=0;for(let i=0;i<original.data.length;i+=4)if(!samePixel(original.data,result.data,i)){
+  changed++;const n=i/4,x=n%original.width+.5,y=Math.floor(n/original.width)+.5;if(!regions.some(region=>inside(x,y,region)))outside++;
+ }
+ return{outside,changed};
+}
+function anatomicalCompose(input){
+ const {src,base,donor,target,donorMask,anchors,fdi,colorEnabled,previous}=input;
+ if(!src||!base||base.width!==src.width||base.height!==src.height||!polygonValid(donor)||!polygonValid(target))throw Error('Confirma las dos máscaras antes de componer.');
+ if(previous.some(u=>u.fdi===fdi))throw Error('Esta pieza ya fue aprobada en el caso. Deshaz la unidad antes de repetirla.');
+ if(previous.length>=8)throw Error('Este laboratorio admite hasta ocho unidades conservadoras por caso.');
+ const targetTest=(x,y)=>inside(x,y,target),donorTest=(x,y)=>donorMask?maskContains(donorMask,x,y):inside(x,y,donor);
+ const donorEdge=(x,y)=>donorMask?maskBorderDistance(donorMask,x,y):edgeDistance(x,y,donor);
+ const priorTest=(x,y)=>previous.some(u=>inside(x,y,u.target));
+ // All masks must be disjoint; protect prior units and original sources.
+ const db=bounds(donor),tb=bounds(target),w=src.width,h=src.height;
+ const area=(tb.r-tb.x)*(tb.b-tb.y);if(!Number.isFinite(area)||area>500000)throw Error('La zona es demasiado grande para una unidad. Delimita solo el espacio edéntulo.');
+ if((db.r-db.x)*(db.b-db.y)>500000)throw Error('La máscara de origen es demasiado grande.');
+ for(let y=Math.max(0,Math.floor(db.y));y<Math.min(h,Math.ceil(db.b));y++)for(let x=Math.max(0,Math.floor(db.x));x<Math.min(w,Math.ceil(db.r));x++)if(donorTest(x+.5,y+.5)&&priorTest(x+.5,y+.5))throw Error('El homólogo seleccionado coincide con una rehabilitación previa. Selecciona un diente original remanente.');
+ const g=anatomicalGeometry(fdi,anchors,donorTest,targetTest);
+ // Test the forward-transformed original silhouette before compositing.
+ // Identical anchor heights alone do not protect against a clipped incisal edge.
+ let donorArea=0,retained=0,minAlong=Infinity,maxAlong=-Infinity;
+ for(let y=Math.max(0,Math.floor(db.y));y<Math.min(h,Math.ceil(db.b));y++)for(let x=Math.max(0,Math.floor(db.x));x<Math.min(w,Math.ceil(db.r));x++){
+   const px=x+.5,py=y+.5;if(!donorTest(px,py)||src.data[(y*w+x)*4+3]!==255)continue;
+   const rel=vec(g.dI,{x:px,y:py}),along=dot2(rel,g.dv),across=dot2(rel,g.dn);
+   minAlong=Math.min(minAlong,along);maxAlong=Math.max(maxAlong,along);donorArea++;
+   const q=add(g.tI,add(mul(g.tv,along),mul(g.tn,-across)));
+   if(q.x>=0&&q.y>=0&&q.x<w&&q.y<h&&targetTest(q.x,q.y))retained++;
+ }
+ const span=maxAlong-minAlong;
+ if(!donorArea||span<12||Math.abs(minAlong)>span*.20||Math.abs(maxAlong-g.height)>span*.20)throw Error('Los puntos incisales y cervicales no representan los extremos visibles del homólogo. Corrígelos antes de componer.');
+ const silhouette=retained/donorArea;
+ if(silhouette<(central(fdi)?.95:.90))throw Error('La máscara de destino recorta la silueta del homólogo. Amplía solo dentro del espacio edéntulo o revisa la orientación; no se acorta ni deforma el diente.');
+ const shift=colorShift(src,g,anchors,colorEnabled,donorTest,(x,y)=>!targetTest(x,y)&&!priorTest(x,y));
+ const shifted=shift.some(v=>Math.abs(v)>1e-8);
+ const out=new ImageData(new Uint8ClampedArray(base.data),w,h),pixelIds=[],colors=[];
+ let targetPixels=0,covered=0;
+ for(let y=Math.max(0,Math.floor(tb.y));y<Math.min(h,Math.ceil(tb.b));y++)for(let x=Math.max(0,Math.floor(tb.x));x<Math.min(w,Math.ceil(tb.r));x++){
+  const px=x+.5,py=y+.5;if(!targetTest(px,py))continue;targetPixels++;
+  if(donorTest(px,py)||priorTest(px,py))throw Error('Esta zona invade el homólogo o una unidad anterior. Redibuja solamente el espacio edéntulo.');
+  // Exact same photographic height; reflect across the tooth's own axis
+  // rather than across the image's vertical axis.
+  const rel=vec(g.tI,{x:px,y:py}),along=dot2(rel,g.tv),across=dot2(rel,g.tn);
+  const s=add(g.dI,add(mul(g.dv,along),mul(g.dn,-across)));
+  let color=maskedBilinear(src,s.x,s.y,donorTest);if(!color)continue;
+  const i=(y*w+x)*4;if(base.data[i+3]!==255)continue;
+  covered++;
+  if(shifted){const c=rgbLab(...color);color=labRgb(c[0]+shift[0],c[1]+shift[1],c[2]+shift[2]);}
+  // A narrow, confined feather blends against the original target texture;
+  // no sampling from outside the donor and no writes outside the target.
+  const feather=Math.max(.75,Math.min(2.0,g.height*.022)),alpha=Math.min(1,edgeDistance(px,py,target)/feather,donorEdge(s.x,s.y)/feather);
+  for(let k=0;k<3;k++)out.data[i+k]=Math.round(base.data[i+k]*(1-alpha)+color[k]*alpha);
+  if(!samePixel(base.data,out.data,i)){pixelIds.push(i/4);colors.push(out.data[i],out.data[i+1],out.data[i+2],out.data[i+3])}
+ }
+ if(!targetPixels||covered/targetPixels<.30||!pixelIds.length)throw Error('La cobertura del área es insuficiente. Revisa el contorno, la orientación y los puntos anatómicos.');
+ const checked=verifyCase(src,out,[...previous.map(u=>u.target),target]);if(checked.outside)throw Error('Control de integridad fallido: resultado bloqueado.');
+ const priorCount=previous.reduce((s,u)=>s+u.patch.ids.length,0);if(priorCount+pixelIds.length>1500000)throw Error('El caso excede el límite del laboratorio. Reduce las regiones de edición.');
+ const patch={ids:Uint32Array.from(pixelIds),rgba:Uint8ClampedArray.from(colors)};
+ return{out,patch,geometry:g,shift,silhouette,coverage:covered/targetPixels,targetPixels,covered,changed:pixelIds.length,totalChanged:checked.changed,outside:checked.outside};
+}
+function rebuildCase(src,units){
+ const out=new ImageData(new Uint8ClampedArray(src.data),src.width,src.height);
+ for(const unit of units){const {ids,rgba}=unit.patch;for(let j=0;j<ids.length;j++){const k=ids[j]*4;out.data.set(rgba.subarray(j*4,j*4+4),k)}}
+ const verified=verifyCase(src,out,units.map(u=>u.target));if(verified.outside)throw Error('Integridad del caso no válida.');return out;
+}
+function resetAnchors(){state.anchors={};state.anchorPick=null;state.draft=null;$('reviewColor').checked=false;$('anatStatus').textContent='Marca los puntos y revisa la composición antes de aprobarla.'}
+function resetCase(){clearPostImage();state.units=[];state.committed=null;state.draft=null;state.split=100;$('comparison').value=100;$('fdiTarget').value='';$('confirmHomolog').checked=false;$('harmonize').checked=false;resetAnchors()}
+function selectAnchor(id){if(!state.closedD||!state.closedT)return;state.anchorPick=id;state.original=false;state.outlines=true;state.split=100;$('comparison').value=100;invalidate();render();say('Marca: '+ANCHOR_LABELS[id])}
+function markAnatPoint(p){
+ const id=state.anchorPick;if(!id)return;
+ if((id==='dI'||id==='dC')&&!donorContains(p.x,p.y)){say('Marca este punto dentro del homólogo.',true);return}
+ if((id==='tI'||id==='tC')&&!inside(p.x,p.y,state.target)){say('Marca este punto dentro del área edéntula.',true);return}
+ if(id==='color'&&(inside(p.x,p.y,state.target)||state.units.some(u=>inside(p.x,p.y,u.target)))){say('El color debe provenir de un diente original remanente.',true);return}
+ state.anchors[id]=p;state.anchorPick=null;invalidate();say('Referencia marcada: '+ANCHOR_LABELS[id]);render();
+}
+function drawAnat(){
+ const a=state.anchors;if(state.anchorPick&&a[state.anchorPick])dot(a[state.anchorPick],'#ffffff');
+ for(const [id,p] of Object.entries(a))dot(p,id==='color'?'#bfa181':id.startsWith('d')?'#40d5e6':id.startsWith('t')?'#80e5aa':'#e7c297');
+ line(a.dI,a.dC,'#40d5e6');line(a.tI,a.tC,'#80e5aa');
+ if(a.planeA&&a.planeB&&a.dI&&hypot(a.planeA,a.planeB)>1){const v=unit(vec(a.planeA,a.planeB));line(...axisAt(a.dI,v),'#e7c297',true)}
+ try{const g=anatomicalGeometry($('fdiTarget').value,a,donorContains,(x,y)=>inside(x,y,state.target));line(g.tI,g.plannedC,'#ffffff');dot(g.tI,'#ffffff');dot(g.plannedC,'#ffffff')}catch{}
+}
+function composeClinical(){
+ if(!state.anatMode||!state.src||!state.closedD||!state.closedT)return;
+ invalidate();const fdi=$('fdiTarget').value;
+ if(!$('confirmHomolog').checked){say('Confirma que el diente donante es el homólogo de la pieza ausente.',true);render();return}
+ try{
+   const d=anatomicalCompose({src:state.src,base:state.committed||state.src,donor:state.donor,target:state.target,donorMask:state.donorMask,anchors:state.anchors,fdi,colorEnabled:$('harmonize').checked,previous:state.units});
+   state.result=d.out;state.draft={...d,fdi,target:state.target.map(p=>({...p}))};state.original=false;state.outlines=false;state.split=100;$('comparison').value=100;
+   const g=d.geometry;const color=d.shift.some(x=>x!==0)?'Armonización leve dentro de los límites de la foto.':'Color original del homólogo sin blanqueamiento.';
+   $('anatStatus').textContent='Altura axial fotográfica: '+g.height.toFixed(1)+' → '+g.targetHeight.toFixed(1)+' px. '+(central(fdi)?'Nivel incisal alineado con la referencia marcada. ':'')+'Silueta del homólogo conservada dentro de destino: '+(100*d.silhouette).toFixed(1)+'%. Cobertura de máscara: '+(100*d.coverage).toFixed(1)+'%. '+color+' Integridad: 0 píxeles fuera de las regiones autorizadas.';
+   say('Composición disponible para revisión. Comprueba el borde incisal, los tejidos, el color natural y la identidad.');render();
+ }catch(e){say(e.message||'No se pudo componer.',true);render()}
+}
+function approveClinical(){
+ if(!state.draft||!state.result||!$('reviewColor').checked||!$('confirmHomolog').checked)return;
+ const d=state.draft,checked=verifyCase(state.src,state.result,[...state.units.map(u=>u.target),d.target]);if(checked.outside){say('Error de integridad; no se puede aprobar la unidad.',true);return}
+ state.units.push({fdi:d.fdi,donor:fdiHomolog(d.fdi),target:d.target,patch:d.patch,height:d.geometry.height,coverage:d.coverage,silhouette:d.silhouette,shift:d.shift});
+ state.committed=state.result;$('fdiTarget').value='';$('confirmHomolog').checked=false;resetTooth();state.original=false;state.outlines=false;state.split=100;$('comparison').value=100;say('Unidad aprobada. Puedes exportar el resultado o seleccionar otra zona ausente.');render();
+}
+function undoClinical(){
+ if(!state.units.length)return;const remaining=state.units.slice(0,-1);
+ try{const rebuilt=remaining.length?rebuildCase(state.src,remaining):null;state.units=remaining;state.committed=rebuilt;if(!remaining.length)clearPostImage();resetTooth();$('fdiTarget').value='';$('confirmHomolog').checked=false;state.outlines=false;say('Última unidad retirada. Las demás regiones aprobadas se conservan.');render()}catch(e){say(e.message,true)}
+}
+function syncAnatUI(){
+ const active=state.mode==='tooth'&&state.anatMode,has=!!state.src,ready=has&&state.closedD&&state.closedT,fdi=$('fdiTarget').value;
+ $('anatTab').setAttribute('aria-pressed',String(active));$('casePanel').hidden=!active;$('legacyAdjust').hidden=active;$('anatAdjust').hidden=!active;
+ $('toothTitle').textContent=active?'Simulación postratamiento por unidades':'Un diente ausente';
+ $('toothIntro').textContent=active?'Composición fotográfica guiada del homólogo, con máscara, eje, altura y color conservador. Las unidades se aprueban individualmente.':'Ensayo manual mediante copia especular de un diente homólogo visible. No genera prótesis con IA ni estima anatomía invisible.';
+ $('homologText').textContent=fdiHomolog(fdi)?'Homólogo contralateral: '+fdiHomolog(fdi):'Selecciona la pieza ausente.';
+ $('planeControls').hidden=!central(fdi);
+ for(const b of $('anchorButtons').children){const id=b.dataset.anchor;b.disabled=!ready||(id==='color'&&!$('harmonize').checked);b.setAttribute('aria-pressed',String(state.anchorPick===id));b.classList.toggle('marked',!!state.anchors[id]);}
+ $('anchorPlaneOne').disabled=!ready;$('anchorPlaneTwo').disabled=!ready;for(const [id,b] of [['planeA',$('anchorPlaneOne')],['planeB',$('anchorPlaneTwo')]]){b.setAttribute('aria-pressed',String(state.anchorPick===id));b.classList.toggle('marked',!!state.anchors[id])}
+ $('composeAnat').disabled=!ready||!fdiHomolog(fdi)||!$('confirmHomolog').checked||!['dI','dC','tI','tC'].every(k=>state.anchors[k])||(central(fdi)&&(!state.anchors.planeA||!state.anchors.planeB))||($('harmonize').checked&&!state.anchors.color);
+ $('approveUnit').disabled=!state.draft||!$('reviewColor').checked||!$('confirmHomolog').checked;$('reviewColor').disabled=!state.draft;
+ $('undoUnit').disabled=!state.units.length;$('caseUnits').textContent=state.units.length?state.units.map(u=>u.fdi+' (ref. '+u.donor+')').join(' · ')+' | '+state.units.length+' aprobada(s)':'Sin unidades aprobadas.';
+ $('comparePanel').hidden=!active||!state.result&&!state.committed||state.original||state.outlines;
+ $('postPanel').hidden=!active||!state.committed;
+ $('caseReport').replaceChildren(...state.units.map(u=>{const div=document.createElement('div');div.className='metric';const a=document.createElement('span'),b=document.createElement('strong');a.textContent='Pieza '+u.fdi+' · altura '+u.height.toFixed(1)+' px';b.textContent=(u.silhouette*100).toFixed(1)+'% silueta · '+(u.shift.some(v=>Math.abs(v)>1e-8)?'armonización leve':'color homólogo');div.append(a,b);return div}));
+$('comparisonOut').textContent=state.split+'% resultado';
+ $('anatOutlines').textContent=state.outlines?'Ocultar referencias':'Mostrar referencias';$('anatOutlines').setAttribute('aria-pressed',String(state.outlines));
+}
+function clearPostImage(){
+ state.postNonce++;if(state.postUrl)URL.revokeObjectURL(state.postUrl);state.postUrl=null;
+ $('postActual').hidden=true;$('postActual').removeAttribute?.('src');$('postFile').value='';$('clearPost').disabled=true;
+ $('postStatus').textContent='La fotografía real se mantiene en esta sesión local. No se utiliza para entrenamiento automático.';
+}
+$('clearPost').onclick=clearPostImage;
+$('postFile').onchange=async e=>{
+ const f=e.target.files?.[0];if(!f||!state.committed)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||!f.size||f.size>5*1024*1024){$('postStatus').textContent='Usa JPEG, PNG o WebP de hasta 5 MB.';e.target.value='';return}
+ clearPostImage();const token=++state.postNonce,url=URL.createObjectURL(f);
+ try{const im=new Image();im.src=url;await im.decode();
+   if(token!==state.postNonce||!state.committed){URL.revokeObjectURL(url);return}
+   if(im.naturalWidth<320||im.naturalHeight<320||im.naturalWidth*im.naturalHeight>12000000)throw Error('Elige una fotografía de 320 × 320 px como mínimo y hasta 12 MP.');
+   state.postUrl=url;$('postActual').src=url;$('postActual').hidden=false;$('clearPost').disabled=false;
+   $('postStatus').textContent='Post real abierto localmente. Compara nivel incisal, contorno, proporciones y color bajo condiciones de iluminación semejantes.';
+ }catch(err){URL.revokeObjectURL(url);if(token===state.postNonce)$('postStatus').textContent=err.message||'No se pudo leer la foto real.'}
+};
+for(const [id,label] of Object.entries(ANCHOR_LABELS).filter(([id])=>id!=='planeA'&&id!=='planeB')){
+ const b=document.createElement('button');b.className='small';b.textContent=label;b.dataset.anchor=id;b.onclick=()=>selectAnchor(id);$('anchorButtons').appendChild(b);
+}
+$('anchorPlaneOne').onclick=()=>selectAnchor('planeA');$('anchorPlaneTwo').onclick=()=>selectAnchor('planeB');
+$('fdiTarget').onchange=()=>{$('confirmHomolog').checked=false;resetAnchors();invalidate();render()};$('confirmHomolog').onchange=()=>{if(!$('confirmHomolog').checked)invalidate();render()};
+$('harmonize').onchange=()=>{invalidate();render()};$('reviewColor').onchange=render;$('composeAnat').onclick=composeClinical;$('approveUnit').onclick=approveClinical;$('undoUnit').onclick=undoClinical;
+$('comparison').oninput=()=>{state.split=Number($('comparison').value);render()};$('anatOutlines').onclick=()=>{state.outlines=!state.outlines;state.split=100;$('comparison').value=100;render()};
+
+$('photoZoom').onchange=render;
+render();
+</script>
+</body>
+</html>

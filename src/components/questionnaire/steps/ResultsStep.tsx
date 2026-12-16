@@ -125,6 +125,7 @@ const ResultsStep = ({
     uploadedImage,
     imageAnalysis,
     synergies: assessmentResult.synergies?.map(s => s.description) || [],
+    scenarioContext: { answers: implantAnswers, densityAnswers: requiresDensityPro ? densityAnswers as DensityProAnswers : null, age: userProfile.age },
     nTeeth: getNTeethFromAnswer(implantAnswers.teethToReplace)
   };
 
