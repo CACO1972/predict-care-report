@@ -936,7 +936,7 @@ const ReportPreview = ({ evaluation, purchaseLevel = 'free' }: ReportPreviewProp
         {/* Simulación experimental en una foto dedicada; nunca reutiliza una radiografía */}
         {purchaseLevel === 'premium' && (
           <div className="space-y-3">
-            {import.meta.env.VITE_SMILE_SIMULATION_ENABLED === 'true' ? <SmileSimulationPanel /> :
+            {import.meta.env.VITE_SMILE_LOCAL_PREVIEW_ENABLED === 'true' ? <SmileSimulationPanel /> :
               <div className="rounded-xl border border-primary/20 p-4 text-sm text-muted-foreground">Visualización estética en validación clínica. Todavía no está habilitada.</div>}
             <a href="https://gamma.app/embed/krnbk9hgyfr0ypj" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-primary/30 p-3 text-sm font-medium text-primary">Abrir guía de implantes para pacientes</a>
           </div>
