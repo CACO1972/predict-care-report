@@ -44,7 +44,7 @@ export default function SmileSimulationPanel() {
         <h3 className="font-bold">Preparación de visualización estética</h3>
         <p className="text-xs text-muted-foreground">Prototipo local. No se envían fotografías ni información fuera del navegador.</p>
       </div></div>
-      <p className="text-sm text-muted-foreground">Selecciona una fotografía clínica en color, no una radiografía. Esta herramienta permite preparar la revisión clínica sin generar todavía una simulación.</p>
+      <p className="text-sm text-muted-foreground">Selecciona una fotografía clínica en color, no una radiografía. Esta sección permite preparar la revisión clínica. El laboratorio separado permite ensayos manuales y trazado facial sin enviar imágenes.</p>
       <label className="block text-sm font-medium">Fotografía clínica
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" disabled={busy}
           onChange={e => void choosePhoto(e.target.files?.[0])} className="block w-full mt-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary/15 file:px-3 file:py-2 file:text-primary" />
@@ -63,7 +63,8 @@ export default function SmileSimulationPanel() {
       <p className="text-xs text-muted-foreground">En una rehabilitación unitaria, la referencia es el diente homólogo y su nivel incisal. Se busca conservar rostro, anatomía, color natural y dientes vecinos.</p>
       <div className="flex flex-wrap gap-2 items-center">{busy && <Loader2 className="w-4 h-4 animate-spin" />}
       <Button type="button" variant="outline" disabled={busy} onClick={clear}>Borrar fotografía</Button></div>
-      <p className="text-xs text-muted-foreground">La generación de imágenes está pendiente de aprobación de privacidad, seguridad y validación clínica. No se produce ni almacena una imagen postratamiento.</p>
+      <a href="/estetica-lab.html" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Abrir laboratorio Estética Facial 2.0</a>
+      <p className="text-xs text-muted-foreground">El laboratorio es una revisión manual independiente; no genera una predicción por IA. No se transfiere la foto seleccionada en este panel.</p>
     </Card>
   );
 }
