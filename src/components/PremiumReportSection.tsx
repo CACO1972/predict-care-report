@@ -1,12 +1,7 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { 
-  Crown, Book, Sparkles, Download, Loader2, 
-  CheckCircle2, CreditCard, Lock, ImageIcon, Wand2
+  Crown, Book, CheckCircle2, CreditCard, ImageIcon, Wand2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
 import UrgencyCounter from "./UrgencyCounter";
 
 interface PremiumReportSectionProps {
@@ -15,55 +10,7 @@ interface PremiumReportSectionProps {
   pronosticoLabel?: string;
 }
 
-const PremiumReportSection = ({ 
-  patientName, 
-  uploadedImage, 
-  pronosticoLabel 
-}: PremiumReportSectionProps) => {
-  const [isGeneratingSimulation, setIsGeneratingSimulation] = useState(false);
-  const [simulatedImage, setSimulatedImage] = useState<string | null>(null);
-  const [simulationError, setSimulationError] = useState<string | null>(null);
-
-  const handleGenerateSimulation = async () => {
-    if (!uploadedImage) {
-      toast.error("No hay imagen disponible para la simulación");
-      return;
-    }
-
-    setIsGeneratingSimulation(true);
-    setSimulationError(null);
-
-    try {
-      const { data, error } = await supabase.functions.invoke('simulate-smile', {
-        body: {
-          imageUrl: uploadedImage,
-          patientName,
-          pronosticoLabel
-        }
-      });
-
-      if (error) {
-        throw new Error(error.message);
-      }
-
-      if (data?.success && data.simulatedImageUrl) {
-        setSimulatedImage(data.simulatedImageUrl);
-        toast.success("¡Simulación generada exitosamente!");
-      } else {
-        throw new Error(data?.error || 'Error al generar simulación');
-      }
-    } catch (err) {
-      console.error('Error generating simulation:', err);
-      const errorMessage = err instanceof Error ? err.message : 'Error desconocido';
-      setSimulationError(errorMessage);
-      toast.error("No se pudo generar la simulación", {
-        description: errorMessage
-      });
-    } finally {
-      setIsGeneratingSimulation(false);
-    }
-  };
-
+const PremiumReportSection = (_props: PremiumReportSectionProps) => {
   const premiumFeatures = [
     {
       icon: Book,
@@ -74,7 +21,7 @@ const PremiumReportSection = ({
     {
       icon: ImageIcon,
       title: "Simulación de Sonrisa con IA",
-      description: "Visualiza cómo lucirá tu nueva sonrisa",
+      description: "Explora una visualización orientativa en validación clínica",
       highlight: true
     },
     {
@@ -173,65 +120,11 @@ const PremiumReportSection = ({
           </p>
         </div>
 
-        {/* Smile Simulation Preview */}
-        {uploadedImage && (
-          <div className="mb-5 p-4 rounded-xl bg-gradient-to-br from-purple-500/10 to-primary/10 border border-purple-500/20">
-            <div className="flex items-center gap-2 mb-3">
-              <Wand2 className="w-5 h-5 text-purple-400" />
-              <span className="text-sm font-semibold text-foreground">Vista Previa: Simulación de Sonrisa</span>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-3">
-              {/* Original Image */}
-              <div className="relative rounded-lg overflow-hidden border border-border">
-                <img 
-                  src={uploadedImage} 
-                  alt="Imagen original" 
-                  className="w-full h-24 object-cover"
-                />
-                <div className="absolute bottom-1 left-1 px-2 py-0.5 bg-background/80 backdrop-blur-sm rounded text-[10px] text-muted-foreground">
-                  Tu imagen
-                </div>
-              </div>
-              
-              {/* Simulated or Locked Preview */}
-              <div className="relative rounded-lg overflow-hidden border border-primary/30 bg-muted/50">
-                {simulatedImage ? (
-                  <>
-                    <img 
-                      src={simulatedImage} 
-                      alt="Simulación de sonrisa" 
-                      className="w-full h-24 object-cover"
-                    />
-                    <div className="absolute bottom-1 left-1 px-2 py-0.5 bg-primary/80 backdrop-blur-sm rounded text-[10px] text-primary-foreground font-medium">
-                      ¡Tu nueva sonrisa!
-                    </div>
-                  </>
-                ) : (
-                  <div className="w-full h-24 flex flex-col items-center justify-center">
-                    {isGeneratingSimulation ? (
-                      <>
-                        <Loader2 className="w-6 h-6 text-primary animate-spin mb-1" />
-                        <span className="text-[10px] text-muted-foreground">Generando...</span>
-                      </>
-                    ) : (
-                      <>
-                        <div className="blur-sm opacity-30 absolute inset-0 bg-gradient-to-br from-white to-primary/20" />
-                        <Lock className="w-5 h-5 text-primary relative z-10 mb-1" />
-                        <span className="text-[10px] text-muted-foreground relative z-10">Premium</span>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
+        <div className="mb-5 p-4 rounded-xl border border-primary/20 bg-primary/5">
+          <div className="flex items-center gap-2 mb-2"><Wand2 className="w-5 h-5 text-primary" /><span className="text-sm font-semibold">Visualización estética experimental</span></div>
+          <p className="text-xs text-muted-foreground">En validación. Requiere una fotografía clínica específica y revisión profesional, no una radiografía. No representa un resultado garantizado.</p>
+        </div>
 
-            {simulationError && (
-              <p className="text-xs text-destructive mt-2">{simulationError}</p>
-            )}
-          </div>
-        )}
-        
         {/* Urgency Counter */}
         <UrgencyCounter className="mb-4" />
 
