@@ -46,3 +46,32 @@ assert.equal(run('Object.keys(state.face).length'),1);
 assert.equal(ids.get('download').disabled,false);
 console.log('PASS: 478-point mapping fixture, no fabricated dental/hair points, no-face/multiple-face/incomplete-mesh rejection, proposal gating and acceptance. (No neural inference executed in this test.)');
 console.log('PASS: core geometry, reference projections, mirror composition, independent pixel equality outside target rectangle, overlap/self-intersection rejection, clear. Changed pixels:',result[0]);
+
+// Dental region-growing: use the same schematic donor and separate target.
+run("load(makeDemo(),true);setMode('tooth')");
+const seg=run("segmentTooth(state.src,makeROI({x:333,y:465},{x:402,y:541},800,800),{x:366,y:500},26)");
+assert.ok(seg.quality.ok,seg.quality.reason);assert.ok(seg.quality.area>2500&&seg.quality.area<5000);
+env.seg=seg;
+assert.equal(run("maskContains(seg,366,500)"),true);
+assert.equal(run("maskContains(seg,407,500)"),false);
+assert.equal(run("maskContains(seg,333,465)"),false);
+// A box that cuts through the enamel is rejected, never accepted automatically.
+const cut=run("segmentTooth(state.src,makeROI({x:350,y:480},{x:390,y:524},800,800),{x:366,y:500},26)");
+assert.equal(cut.quality.ok,false);assert.ok(cut.quality.border>0);
+assert.throws(()=>run("makeROI({x:0,y:0},{x:800,y:800},800,800)"),/demasiado grande/);
+assert.throws(()=>run("segmentTooth(state.src,makeROI({x:333,y:465},{x:402,y:541},800,800),{x:333,y:465},26)"),/lejos del borde/);
+// A separate painted component fails the connectivity gate.
+run("paintToothMask(seg,{x:334,y:466},1,true,state.src)");
+assert.equal(seg.quality.ok,false);
+run("paintToothMask(seg,{x:334,y:466},3,false,state.src)");
+assert.ok(seg.quality.ok,seg.quality.reason);
+// Simulate user confirmation, then run the actual raster-guided composer.
+run("state.segCandidate=seg;state.segStage='review';acceptSeg()");
+assert.equal(run("state.closedD"),true);assert.ok(run("state.donorMask.mask.length")>0);assert.equal(run("state.edit"),"target");
+run("state.target=[{x:405,y:467},{x:468,y:467},{x:468,y:537},{x:405,y:537}];state.closedT=true;state.edit=null;compose()");
+assert.match(ids.get('verify').textContent,/0 píxeles RGBA alterados fuera/);
+const rasterCheck=run(`(()=>{let changed=0,outside=0,badDonor=0;const dc=center(state.donor),tc=center(state.target);for(let y=0;y<800;y++)for(let x=0;x<800;x++){const i=(y*800+x)*4;if([0,1,2,3].some(k=>state.src.data[i+k]!==state.result.data[i+k])){changed++;if(!(x>=405&&x<468&&y>=467&&y<537))outside++;const sx=Math.floor(dc.x-(x+.5-tc.x)),sy=Math.floor(dc.y+y+.5-tc.y);if(!maskContains(state.donorMask,sx+.5,sy+.5))badDonor++}}return [changed,outside,badDonor]})()`);
+assert.ok(rasterCheck[0]>0);assert.equal(rasterCheck[1],0);assert.equal(rasterCheck[2],0);
+fs.writeFileSync('/tmp/implantx-seg-demo.png',canvas.toBuffer('image/png'));
+run("clearAll()");assert.equal(run("state.donorMask"),null);assert.equal(run("state.segCandidate"),null);
+console.log('PASS: click-guided dental segmentation on a schematic image, bounding/seed gates, brush, confirmation, actual raster-guided tooth composition. Mask pixels:',seg.quality.area,'Changed:',rasterCheck[0],'Outside mask:',rasterCheck[1],'Outside donor mask:',rasterCheck[2]);
