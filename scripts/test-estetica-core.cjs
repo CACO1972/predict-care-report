@@ -75,3 +75,60 @@ assert.ok(rasterCheck[0]>0);assert.equal(rasterCheck[1],0);assert.equal(rasterCh
 fs.writeFileSync('/tmp/implantx-seg-demo.png',canvas.toBuffer('image/png'));
 run("clearAll()");assert.equal(run("state.donorMask"),null);assert.equal(run("state.segCandidate"),null);
 console.log('PASS: click-guided dental segmentation on a schematic image, bounding/seed gates, brush, confirmation, actual raster-guided tooth composition. Mask pixels:',seg.quality.area,'Changed:',rasterCheck[0],'Outside mask:',rasterCheck[1],'Outside donor mask:',rasterCheck[2]);
+
+// Anatomically aligned post-treatment engine on the schematic case.
+run("load(makeDemo(),true);setMode('tooth',true);state.donor=[{x:337,y:469},{x:398,y:469},{x:398,y:535},{x:337,y:535}];state.target=[{x:403,y:467},{x:468,y:467},{x:468,y:538},{x:403,y:538}];state.closedD=state.closedT=true;state.edit=null;state.anchors={dI:{x:367.5,y:531},dC:{x:367.5,y:473},tI:{x:435.5,y:533},tC:{x:435.5,y:473},planeA:{x:300,y:531},planeB:{x:470,y:531}}");
+ids.get('fdiTarget').value='21';ids.get('confirmHomolog').checked=true;
+assert.equal(run("fdiHomolog('21')"),'11');assert.equal(run("fdiHomolog('31')"),'41');
+assert.throws(()=>run("anatomicalGeometry('21',{...state.anchors,planeA:null},donorContains,(x,y)=>inside(x,y,state.target))"),/plano incisal/);
+const g=run("anatomicalGeometry('21',state.anchors,donorContains,(x,y)=>inside(x,y,state.target))");
+assert.equal(g.height,58);assert.equal(g.targetHeight,58);assert.equal(g.tI.y,531);assert.equal(g.plannedC.y,473);
+assert.throws(()=>run("anatomicalCompose({src:state.src,base:state.src,donor:state.donor,target:[{x:428,y:467},{x:445,y:467},{x:445,y:538},{x:428,y:538}],anchors:state.anchors,fdi:'21',previous:[]})"),/recorta la silueta/);
+assert.throws(()=>run("anatomicalCompose({src:state.src,base:state.src,donor:state.donor,target:state.target,anchors:{...state.anchors,dI:{x:367.5,y:515},dC:{x:367.5,y:486},tI:{x:435.5,y:515},tC:{x:435.5,y:486},planeA:{x:300,y:515},planeB:{x:470,y:515}},fdi:'21',previous:[]})"),/extremos visibles/);
+
+run("composeClinical()");
+assert.ok(run("state.draft"),ids.get('status').textContent);
+assert.equal(run("state.draft.outside"),0);
+assert.equal(run("state.draft.shift.join(',')"),'0,0,0');
+assert.equal(ids.get('download').disabled,true);assert.equal(ids.get('approveUnit').disabled,true);
+assert.ok(run("state.draft.changed")>2000);
+const changedClinical=run("state.draft.changed");
+ids.get('reviewColor').checked=true;run("render()");
+assert.equal(ids.get('approveUnit').disabled,false);
+run("approveClinical()");assert.equal(run("state.units.length"),1);assert.equal(run("state.units[0].fdi"),'21');assert.equal(ids.get('download').disabled,false);
+assert.equal(run("verifyCase(state.src,state.committed,state.units.map(u=>u.target)).outside"),0);
+run("state.split=50;render()");
+assert.equal(run("verifyCase(state.src,state.committed,state.units.map(u=>u.target)).outside"),0);
+run("state.split=100;render()");
+fs.writeFileSync('/tmp/implantx-anatomic-demo.png',canvas.toBuffer('image/png'));
+assert.throws(()=>run("anatomicalCompose({src:state.src,base:state.committed,donor:[{x:337,y:469},{x:398,y:469},{x:398,y:535},{x:337,y:535}],target:state.units[0].target,anchors:{},fdi:'21',previous:state.units})"),/ya fue aprobada/);
+run("undoClinical()");assert.equal(run("state.committed"),null);assert.equal(run("state.units.length"),0);
+console.log('PASS: upper central homolog height exactly 58 px, incisal reference snapped to matching level, no shade adjustment, staged review & approval and undo. Changed pixels:',changedClinical);
+
+// Independent multi-unit image: two separated donor patches and two empty targets.
+// This is only a deterministic test fixture, not a patient or diagnostic image.
+run(`(()=>{
+ const c=document.createElement('canvas');c.width=400;c.height=320;const v=c.getContext('2d');v.fillStyle='#663b3c';v.fillRect(0,0,400,320);
+ for(const [x,col] of [[55,'#dcc59e'],[135,'#eee1cb']]){const gd=v.createLinearGradient(x,100,x+40,170);gd.addColorStop(0,col);gd.addColorStop(1,'#c4ad92');v.fillStyle=gd;v.fillRect(x,100,40,70)}
+ load(c,true);setMode('tooth',true)
+})()`);
+const multi=run(`(()=>{
+ const poly=(x,y,w,h)=>[{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}];
+ const anchors=(d,t)=>({dI:{x:d+20,y:166},dC:{x:d+20,y:104},tI:{x:t+20,y:166},tC:{x:t+20,y:104},color:{x:155,y:125}});
+ const first=anatomicalCompose({src:state.src,base:state.src,donor:poly(55,100,40,70),target:poly(220,100,40,70),anchors:anchors(55,220),fdi:'22',colorEnabled:true,previous:[]});
+ const u={fdi:'22',target:poly(220,100,40,70),patch:first.patch};
+ const second=anatomicalCompose({src:state.src,base:first.out,donor:poly(135,100,40,70),target:poly(300,100,40,70),anchors:anchors(135,300),fdi:'23',colorEnabled:false,previous:[u]});
+ const u2={fdi:'23',target:poly(300,100,40,70),patch:second.patch};
+ const rebuilt=rebuildCase(state.src,[u,u2]);
+ let independentOutside=0,firstChanged=0,secondChanged=0,firstLost=0,rebuildMismatch=0;
+ for(let y=0;y<320;y++)for(let x=0;x<400;x++){const i=(y*400+x)*4,changed=!samePixel(state.src.data,second.out.data,i),in1=x>=220&&x<260&&y>=100&&y<170,in2=x>=300&&x<340&&y>=100&&y<170;
+  if(changed&&!in1&&!in2)independentOutside++;if(changed&&in1)firstChanged++;if(changed&&in2)secondChanged++;
+  if(in1&&!samePixel(first.out.data,second.out.data,i))firstLost++;if(!samePixel(rebuilt.data,second.out.data,i))rebuildMismatch++;
+ }
+ let overlapBlocked=false;try{anatomicalCompose({src:state.src,base:first.out,donor:poly(135,100,40,70),target:poly(240,100,40,70),anchors:anchors(135,240),fdi:'24',colorEnabled:false,previous:[u]})}catch(e){overlapBlocked=/invade|previa/.test(e.message)}
+ return{independentOutside,firstChanged,secondChanged,firstLost,rebuildMismatch,overlapBlocked,shift:first.shift};
+})()`);
+assert.equal(multi.independentOutside,0);assert.ok(multi.firstChanged>0&&multi.secondChanged>0);assert.equal(multi.firstLost,0);assert.equal(multi.rebuildMismatch,0);assert.equal(multi.overlapBlocked,true);
+assert.ok(multi.shift[0]>=-3&&multi.shift[0]<=2);assert.ok(Math.abs(multi.shift[1])<=2&&Math.abs(multi.shift[2])<=2);
+run("clearAll()");assert.equal(run("state.committed"),null);assert.equal(run("state.units.length"),0);
+console.log('PASS: two sequential units, disjoint-mask enforcement, reconstruction & preservation, capped color harmonization. First/second changed pixels:',multi.firstChanged,multi.secondChanged,'Outside union:',multi.independentOutside);
