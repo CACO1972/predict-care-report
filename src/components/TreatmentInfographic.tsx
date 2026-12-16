@@ -231,7 +231,8 @@ const TreatmentInfographic = ({
           Alternativas de Tratamiento
         </h4>
 
-        <div className="grid grid-cols-2 gap-2">
+        <p className="text-xs text-muted-foreground">Opciones educativas para conversar con tu dentista; la preevaluación no determina cuál es indicada. La elección requiere examen, imágenes y planificación.</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {alternatives.map((alt) => {
             const isActive = activeAlternative === alt.id;
             
@@ -241,7 +242,7 @@ const TreatmentInfographic = ({
                 className={cn(
                   "rounded-xl border cursor-pointer transition-all",
                   isActive 
-                    ? "col-span-2 bg-primary/5 border-primary/30" 
+                    ? "sm:col-span-2 bg-primary/5 border-primary/30" 
                     : "bg-muted/30 border-transparent hover:bg-muted/50"
                 )}
                 onClick={() => setActiveAlternative(isActive ? null : alt.id)}
@@ -249,14 +250,7 @@ const TreatmentInfographic = ({
                 <div className="p-3">
                   <div className="flex items-center justify-between mb-1">
                     <p className="text-sm font-medium text-foreground">{alt.name}</p>
-                    <span className={cn(
-                      "px-2 py-0.5 rounded-full text-[10px] font-medium",
-                      alt.suitability === 'alto' && "bg-primary/20 text-primary",
-                      alt.suitability === 'medio' && "bg-warning/20 text-warning",
-                      alt.suitability === 'bajo' && "bg-muted text-muted-foreground"
-                    )}>
-                      {alt.suitability === 'alto' ? 'Recomendado' : alt.suitability === 'medio' ? 'Alternativa' : 'Básico'}
-                    </span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-muted-foreground">A evaluar</span>
                   </div>
                   <p className="text-xs text-muted-foreground">{alt.description}</p>
                   
