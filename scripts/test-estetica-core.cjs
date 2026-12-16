@@ -23,5 +23,26 @@ run("state.target=[{x:345,y:475},{x:390,y:475},{x:390,y:525},{x:345,y:525}];comp
 assert.match(ids.get('status').textContent,/superponen/);assert.equal(run('state.result'),null);
 assert.equal(run('polygonValid([{x:0,y:0},{x:10,y:10},{x:0,y:10},{x:10,y:0}])'),false);
 run('clearAll()');assert.equal(run('state.src'),null);
-assert.match(html,/connect-src 'none'/);
+assert.match(html,/connect-src blob:/);
+assert.doesNotMatch(html,/connect-src[^;]*https?:/);
+// A deterministic 478-point fixture exercises the mapper, not neural inference.
+const fixture=Array.from({length:478},()=>({x:.5,y:.5}));
+for(const [i,x,y] of [[468,.35,.38],[473,.65,.38],[61,.33,.63],[291,.67,.63],[168,.5,.36],[2,.50,.53],[152,.5,.84]])fixture[i]={x,y};
+env.fixture=fixture;
+const mapped=run('mapFaceProposals([fixture],800,800)');
+assert.equal(Object.keys(mapped).length,7);assert.equal(mapped.p1.x,280);assert.equal(mapped.p2.x,520);
+assert.equal(mapped.hair,undefined);assert.equal(mapped.d1,undefined);assert.equal(mapped.d2,undefined);
+assert.throws(()=>run('mapFaceProposals([],800,800)'),/No se detectó/);
+assert.throws(()=>run('mapFaceProposals([fixture,fixture],800,800)'),/varios rostros/);
+assert.throws(()=>run('mapFaceProposals([fixture.slice(0,100)],800,800)'),/malla/);
+run("load(makeDemo());setMode('face');state.proposed=mapFaceProposals([fixture],800,800);nextProposal();render()");
+assert.equal(ids.get('metrics').children.length,0);
+assert.equal(ids.get('download').disabled,true);
+ids.get('acceptProposal').onclick();
+assert.equal(run('Object.keys(state.face).length'),1);assert.equal(run('Object.keys(state.proposed).length'),6);
+assert.equal(ids.get('download').disabled,true);
+ids.get('clearProposals').onclick();assert.equal(run('Object.keys(state.proposed).length'),0);
+assert.equal(run('Object.keys(state.face).length'),1);
+assert.equal(ids.get('download').disabled,false);
+console.log('PASS: 478-point mapping fixture, no fabricated dental/hair points, no-face/multiple-face/incomplete-mesh rejection, proposal gating and acceptance. (No neural inference executed in this test.)');
 console.log('PASS: core geometry, reference projections, mirror composition, independent pixel equality outside target rectangle, overlap/self-intersection rejection, clear. Changed pixels:',result[0]);
